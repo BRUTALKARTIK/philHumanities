@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UNIVERSE OF MIND</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;900&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#c9a84c;--gold-l:#f0d27a;--gold-d:#7a6030;--ink:#04030a;--text:#c4b49a;--sage:#3d6b4f;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--ink);color:var(--text);font-family:'EB Garamond',serif;overflow-x:hidden;cursor:none;}
+#cur{position:fixed;width:18px;height:18px;border:1.5px solid var(--gold);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:exclusion;}
+#cur2{position:fixed;width:4px;height:4px;background:var(--gold-l);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);box-shadow:0 0 8px var(--gold);}
+#bg3d{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;}
+.vignette{position:fixed;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse 85% 85% at 50% 40%,transparent 20%,rgba(4,3,10,.92) 100%);}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:300;display:flex;justify-content:space-between;align-items:center;padding:16px 44px;background:linear-gradient(to bottom,rgba(4,3,10,.97),transparent);border-bottom:1px solid rgba(201,168,76,.07);}
+.n-logo{font-family:'Cinzel',serif;font-size:16px;font-weight:900;color:var(--gold);letter-spacing:4px;}
+.n-logo span{display:block;font-size:8px;color:var(--gold-d);letter-spacing:6px;margin-top:1px;}
+.n-links{display:flex;gap:22px;}
+.n-links a{font-family:'Rajdhani',sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(196,180,154,.35);text-decoration:none;transition:color .3s;cursor:none;}
+.n-links a:hover{color:var(--gold);}
+
+/* SUBJECT SWITCHER */
+.switcher{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:300;display:flex;flex-direction:column;}
+.sw-btn{font-family:'Rajdhani',sans-serif;font-size:7px;letter-spacing:2px;padding:9px 7px;background:rgba(4,3,10,.88);border:1px solid rgba(201,168,76,.1);border-right:none;color:rgba(201,168,76,.32);cursor:none;transition:all .3s;writing-mode:vertical-rl;text-transform:uppercase;backdrop-filter:blur(6px);}
+.sw-btn:hover,.sw-btn.active{border-color:rgba(201,168,76,.4);color:var(--gold);background:rgba(201,168,76,.07);}
+
+/* PANELS */
+.subject-panel{display:none;position:relative;z-index:10;}
+.subject-panel.active{display:block;}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:120px 40px 80px;}
+.h-eye{font-family:'Rajdhani',sans-serif;font-size:10px;letter-spacing:8px;text-transform:uppercase;color:var(--gold-d);margin-bottom:20px;animation:fadeUp 1s ease both;}
+.h-title{font-family:'Cinzel',serif;font-size:clamp(50px,9vw,125px);font-weight:900;line-height:.88;letter-spacing:-3px;animation:fadeUp 1s .15s ease both;}
+.h-t1{background:linear-gradient(135deg,#fff 0%,var(--gold-l) 50%,var(--gold) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 0 35px rgba(201,168,76,.22));}
+.h-t2{color:rgba(255,255,255,.09);-webkit-text-stroke:1px rgba(201,168,76,.18);}
+.h-sub{font-size:clamp(13px,1.8vw,17px);font-style:italic;color:rgba(196,180,154,.44);margin-top:18px;max-width:520px;line-height:1.75;animation:fadeUp 1s .3s ease both;}
+.h-div{width:90px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:26px auto;animation:fadeUp 1s .45s ease both;}
+.h-q{font-size:13px;font-style:italic;color:rgba(196,180,154,.36);animation:fadeUp 1s .6s ease both;}
+.h-q cite{display:block;margin-top:7px;font-style:normal;font-family:'Rajdhani',sans-serif;font-size:9px;letter-spacing:3px;color:var(--gold-d);}
+.scroll-ind{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);font-family:'Rajdhani',sans-serif;font-size:9px;letter-spacing:4px;color:rgba(201,168,76,.2);animation:pulse 2.5s infinite;}
+.scroll-ind::after{content:'';display:block;width:1px;height:22px;background:linear-gradient(var(--gold-d),transparent);margin:7px auto 0;}
+
+/* SECTION */
+.s-wrap{max-width:1340px;margin:0 auto;padding:75px 40px;}
+.s-head{text-align:center;margin-bottom:60px;}
+.s-eye{font-family:'Rajdhani',sans-serif;font-size:9px;letter-spacing:6px;text-transform:uppercase;color:var(--gold-d);margin-bottom:10px;}
+.s-title{font-family:'Cinzel',serif;font-size:clamp(24px,3.8vw,46px);font-weight:600;color:var(--gold);}
+.s-rule{width:55px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:13px auto;}
+.s-desc{font-size:14.5px;font-style:italic;color:rgba(196,180,154,.48);max-width:540px;margin:0 auto;line-height:1.75;}
+
+/* GALLERY */
+.gallery{display:flex;gap:14px;overflow-x:auto;padding:14px 0 22px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:var(--gold-d) transparent;}
+.gallery::-webkit-scrollbar{height:2px;}
+.gallery::-webkit-scrollbar-thumb{background:var(--gold-d);}
+.gal-item{flex-shrink:0;scroll-snap-align:center;border:1px solid rgba(201,168,76,.1);overflow:hidden;transition:all .5s;position:relative;width:250px;height:178px;}
+.gal-item:hover{border-color:rgba(201,168,76,.38);transform:scale(1.02);}
+.gal-item img{display:block;width:100%;height:100%;object-fit:cover;filter:sepia(.35) contrast(1.12) brightness(.72);transition:filter .5s;}
+.gal-item:hover img{filter:sepia(.08) contrast(1.14) brightness(.88);}
+.gal-cap{position:absolute;bottom:0;left:0;right:0;padding:9px;background:linear-gradient(transparent,rgba(4,3,10,.93));font-family:'Rajdhani',sans-serif;font-size:8px;letter-spacing:2px;color:var(--gold-d);}
+
+/* STATS */
+.stats{display:flex;gap:2px;margin:36px 0;}
+.stat{flex:1;padding:22px 14px;border:1px solid rgba(201,168,76,.07);text-align:center;}
+.stat-n{font-family:'Cinzel',serif;font-size:26px;color:var(--gold);}
+.stat-l{font-family:'Rajdhani',sans-serif;font-size:8px;letter-spacing:2px;color:var(--gold-d);margin-top:2px;}
+
+/* TABS */
+.tab-nav{display:flex;border-bottom:1px solid rgba(201,168,76,.1);margin-bottom:36px;overflow-x:auto;scrollbar-width:none;}
+.tab-nav::-webkit-scrollbar{display:none;}
+.tab-btn{font-family:'Rajdhani',sans-serif;font-size:9px;letter-spacing:3px;text-transform:uppercase;padding:10px 18px;background:none;border:none;color:rgba(196,180,154,.28);cursor:none;transition:all .3s;white-space:nowrap;border-bottom:1px solid transparent;margin-bottom:-1px;}
+.tab-btn:hover,.tab-btn.active{color:var(--gold);border-bottom-color:var(--gold);}
+.tab-panel{display:none;}
+.tab-panel.active{display:grid;grid-template-columns:repeat(auto-fill,minmax(305px,1fr));gap:2px;animation:fadeIn .4s ease;}
+
+/* SCHOOL CARD */
+.sc-card{background:linear-gradient(135deg,rgba(201,168,76,.04),transparent);border:1px solid rgba(201,168,76,.09);padding:28px 24px;transition:all .42s;}
+.sc-card:hover{border-color:rgba(201,168,76,.26);transform:translateY(-3px);box-shadow:0 13px 42px rgba(0,0,0,.5);}
+.sc-era{font-family:'Rajdhani',sans-serif;font-size:9px;letter-spacing:3px;color:var(--gold-d);margin-bottom:9px;}
+.sc-icon{font-size:25px;margin-bottom:11px;}
+.sc-name{font-family:'Cinzel',serif;font-size:18px;color:var(--gold-l);margin-bottom:4px;}
+.sc-region{font-family:'Rajdhani',sans-serif;font-size:9px;letter-spacing:2px;color:var(--sage);margin-bottom:12px;}
+.sc-desc{font-size:13.5px;line-height:1.75;color:rgba(196,180,154,.62);margin-bottom:14px;}
+.sc-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px;}
+.sc-tag{font-family:'Rajdhani',sans-serif;font-size:8px;letter-spacing:2px;padding:2px 7px;border:1px solid rgba(201,168,76,.16);color:var(--gold-d);}
+.sc-concepts{font-size:12px;font-style:italic;color:rgba(196,180,154,.34);line-height:1.6;}
+
+/* BRANCH CARDS */
+.branch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:2px;}
+.branch-card{background:linear-gradient(135deg,rgba(201,168,76,.03),transparent);border:1px solid rgba(201,168,76,.08);cursor:none;transition:all .42s;overflow:hidden;}
+.branch-card:hover{border-color:rgba(201,168,76,.25);}
+.branch-card.open{border-color:rgba(201,168,76,.36);background:linear-gradient(135deg,rgba(201,168,76,.065),rgba(201,168,76,.015));}
+.bc-hdr{padding:26px 24px 22px;display:flex;justify-content:space-between;align-items:flex-start;}
+.bc-icon{font-size:26px;margin-bottom:11px;}
+.bc-name{font-family:'Cinzel',serif;font-size:17px;color:var(--gold-l);margin-bottom:3px;}
+.bc-tag2{font-size:12px;font-style:italic;color:rgba(196,180,154,.38);}
+.bc-plus{width:24px;height:24px;border:1px solid rgba(201,168,76,.16);display:flex;align-items:center;justify-content:center;color:var(--gold-d);font-size:15px;flex-shrink:0;margin-left:8px;transition:all .3s;}
+.branch-card.open .bc-plus{transform:rotate(45deg);background:rgba(201,168,76,.07);border-color:var(--gold-d);}
+.bc-body{max-height:0;overflow:hidden;transition:max-height .65s cubic-bezier(.16,1,.3,1);}
+.branch-card.open .bc-body{max-height:3000px;}
+.bc-inner{padding:0 24px 26px;}
+.bc-desc{font-size:13.5px;line-height:1.85;color:rgba(196,180,154,.65);margin-bottom:18px;border-top:1px solid rgba(201,168,76,.06);padding-top:16px;}
+.bc-sh{font-family:'Rajdhani',sans-serif;font-size:8px;letter-spacing:4px;text-transform:uppercase;color:var(--gold-d);margin:14px 0 7px;}
+.bc-li{font-size:13px;line-height:1.65;color:rgba(196,180,154,.54);padding-left:13px;position:relative;margin-bottom:5px;}
+.bc-li::before{content:'◦';position:absolute;left:0;color:var(--gold-d);}
+.bc-t{font-family:'Rajdhani',sans-serif;font-size:8px;letter-spacing:2px;padding:2px 7px;border:1px solid rgba(201,168,76,.13);color:var(--gold-d);display:inline-block;margin:2px;}
+.bc-detail{background:rgba(201,168,76,.02);border-left:2px solid rgba(201,168,76,.16);padding:11px 13px;margin-top:13px;font-size:12.5px;font-style:italic;color:rgba(196,180,154,.45);line-height:1.7;}
+
+/* TIMELINE */
+.tl{position:relative;padding-bottom:20px;}
+.tl::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,transparent,var(--gold-d) 5%,var(--gold-d) 95%,transparent);transform:translateX(-50%);}
+.tl-item{display:flex;margin-bottom:40px;position:relative;}
+.tl-item:nth-child(even){flex-direction:row-reverse;}
+.tl-dot{position:absolute;left:50%;transform:translateX(-50%);width:8px;height:8px;border:2px solid var(--gold-d);background:var(--ink);border-radius:50%;box-shadow:0 0 7px rgba(201,168,76,.28);top:6px;z-index:2;}
+.tl-c{width:calc(50% - 38px);padding-right:30px;}
+.tl-item:nth-child(even) .tl-c{padding-right:0;padding-left:30px;}
+.tl-yr{font-family:'Cinzel',serif;font-size:10px;color:var(--gold-d);letter-spacing:2px;margin-bottom:3px;}
+.tl-nm{font-family:'Cinzel',serif;font-size:16px;color:var(--gold-l);margin-bottom:5px;}
+.tl-tx{font-size:13px;line-height:1.7;color:rgba(196,180,154,.55);}
+.tl-q{font-style:italic;font-size:11px;color:rgba(196,180,154,.3);margin-top:6px;padding-left:9px;border-left:2px solid rgba(201,168,76,.1);}
+.tl-item:nth-child(even) .tl-q{border-left:none;border-right:2px solid rgba(201,168,76,.1);padding-left:0;padding-right:9px;}
+
+/* THINKERS */
+.ph-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(228px,1fr));gap:16px;}
+.ph-card{border:1px solid rgba(201,168,76,.07);padding:22px 18px;cursor:none;transition:all .36s;background:linear-gradient(180deg,rgba(201,168,76,.018) 0%,transparent 100%);}
+.ph-card:hover{border-color:rgba(201,168,76,.24);transform:translateY(-2px);box-shadow:0 10px 36px rgba(0,0,0,.46);}
+.ph-n{font-family:'Cinzel',serif;font-size:14.5px;color:var(--gold-l);margin-bottom:2px;}
+.ph-l{font-family:'Rajdhani',sans-serif;font-size:9px;letter-spacing:2px;color:var(--gold-d);margin-bottom:2px;}
+.ph-o{font-family:'Rajdhani',sans-serif;font-size:9px;letter-spacing:2px;color:var(--sage);margin-bottom:7px;}
+.ph-s{display:inline-block;font-family:'Rajdhani',sans-serif;font-size:7px;letter-spacing:2px;padding:2px 6px;border:1px solid rgba(201,168,76,.11);color:var(--gold-d);margin-bottom:8px;}
+.ph-d{font-size:12px;line-height:1.65;color:rgba(196,180,154,.46);}
+.ph-q{font-style:italic;font-size:11px;color:rgba(196,180,154,.27);border-top:1px solid rgba(201,168,76,.05);padding-top:8px;margin-top:8px;line-height:1.55;}
+
+/* BOOKS */
+.bk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:2px;}
+.bk-card{padding:22px 20px;border:1px solid rgba(201,168,76,.06);transition:all .3s;cursor:none;}
+.bk-card:hover{border-color:rgba(201,168,76,.19);background:rgba(201,168,76,.018);}
+.bk-lvl{font-family:'Rajdhani',sans-serif;font-size:8px;letter-spacing:3px;padding:2px 7px;border:1px solid;display:inline-block;margin-bottom:9px;}
+.bk-b{color:var(--sage);border-color:rgba(61,107,79,.36);}
+.bk-i{color:var(--gold);border-color:rgba(201,168,76,.36);}
+.bk-a{color:#c44a1a;border-color:rgba(196,74,26,.36);}
+.bk-e{color:#6baed6;border-color:rgba(107,174,214,.36);}
+.bk-t{font-family:'Cinzel',serif;font-size:14.5px;color:var(--gold-l);margin-bottom:4px;line-height:1.3;}
+.bk-au{font-family:'Rajdhani',sans-serif;font-size:9px;letter-spacing:2px;color:var(--gold-d);margin-bottom:7px;}
+.bk-w{font-size:12.5px;line-height:1.68;color:rgba(196,180,154,.48);}
+
+/* PATH */
+.path-wrap{max-width:820px;margin:0 auto;}
+.p-step{display:grid;grid-template-columns:60px 1fr;gap:22px;padding:22px 0;border-bottom:1px solid rgba(201,168,76,.06);}
+.p-n{font-family:'Cinzel',serif;font-size:36px;color:rgba(201,168,76,.07);font-weight:900;line-height:1;}
+.p-ph{font-family:'Rajdhani',sans-serif;font-size:8px;letter-spacing:4px;color:var(--gold-d);margin-bottom:4px;}
+.p-ti{font-family:'Cinzel',serif;font-size:17px;color:var(--gold-l);margin-bottom:6px;}
+.p-de{font-size:13px;line-height:1.72;color:rgba(196,180,154,.52);margin-bottom:11px;}
+.p-bks{display:flex;flex-wrap:wrap;gap:5px;}
+.p-tag{font-family:'Rajdhani',sans-serif;font-size:8px;letter-spacing:2px;padding:3px 7px;border:1px solid rgba(201,168,76,.13);color:var(--gold-d);}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .68s cubic-bezier(.16,1,.3,1),transform .68s cubic-bezier(.16,1,.3,1);}
+.reveal.visible{opacity:1;transform:none;}
+
+.modal-bg{display:none;position:fixed;inset:0;z-index:500;background:rgba(4,3,10,.93);backdrop-filter:blur(10px);align-items:center;justify-content:center;}
+.modal-bg.open{display:flex;}
+.modal{background:linear-gradient(135deg,#0f0c14,#0a0810);border:1px solid rgba(201,168,76,.17);max-width:640px;width:90%;max-height:83vh;overflow-y:auto;padding:38px;position:relative;animation:fadeUp .36s ease;}
+.m-close{position:absolute;top:14px;right:14px;font-size:18px;color:var(--gold-d);cursor:none;background:none;border:none;font-family:'Rajdhani',sans-serif;}
+.m-title{font-family:'Cinzel',serif;font-size:22px;color:var(--gold);margin-bottom:4px;}
+.m-sub{font-family:'Rajdhani',sans-serif;font-size:9px;letter-spacing:3px;color:var(--sage);margin-bottom:18px;}
+.m-body{font-size:13.5px;line-height:1.85;color:rgba(196,180,154,.65);}
+.m-body h3{font-family:'Cinzel',serif;font-size:13px;color:var(--gold-l);margin:15px 0 5px;}
+
+footer{position:relative;z-index:10;border-top:1px solid rgba(201,168,76,.07);padding:48px 40px;text-align:center;}
+.f-logo{font-family:'Cinzel',serif;font-size:22px;color:var(--gold);letter-spacing:5px;margin-bottom:8px;}
+.f-motto{font-size:13px;font-style:italic;color:rgba(196,180,154,.23);margin-bottom:22px;}
+.f-copy{font-family:'Rajdhani',sans-serif;font-size:8px;letter-spacing:2px;color:rgba(196,180,154,.14);}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(7px);}to{opacity:1;transform:translateY(0);}}
+@keyframes pulse{0%,100%{opacity:.2;}50%{opacity:.6;}}
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-track{background:var(--ink);}
+::-webkit-scrollbar-thumb{background:var(--gold-d);}
+@media(max-width:768px){
+  .n-links,.switcher{display:none;}
+  .s-wrap{padding:48px 16px;}
+  .tl::before{left:12px;}
+  .tl-item,.tl-item:nth-child(even){flex-direction:column;padding-left:34px;}
+  .tl-dot{left:12px;}
+  .tl-c,.tl-item:nth-child(even) .tl-c{width:100%;padding:0;}
+  .stats{flex-wrap:wrap;}
+  .stat{min-width:42%;}
+}
+</style>
+</head>
+<body>
+<div id="cur"></div><div id="cur2"></div>
+<canvas id="bg3d"></canvas>
+<div class="vignette"></div>
+
+<nav>
+  <div class="n-logo">UNIVERSE OF MIND<span>The Complete Map of Human Knowledge</span></div>
+  <div class="n-links">
+    <a href="#" onclick="document.getElementById('sec-schools')&&document.getElementById('sec-schools').scrollIntoView({behavior:'smooth'});return false;">Schools</a>
+    <a href="#" onclick="document.getElementById('sec-branches')&&document.getElementById('sec-branches').scrollIntoView({behavior:'smooth'});return false;">Branches</a>
+    <a href="#" onclick="document.getElementById('sec-timeline')&&document.getElementById('sec-timeline').scrollIntoView({behavior:'smooth'});return false;">Timeline</a>
+    <a href="#" onclick="document.getElementById('sec-thinkers')&&document.getElementById('sec-thinkers').scrollIntoView({behavior:'smooth'});return false;">Thinkers</a>
+    <a href="#" onclick="document.getElementById('sec-books')&&document.getElementById('sec-books').scrollIntoView({behavior:'smooth'});return false;">Library</a>
+  </div>
+</nav>
+
+<div class="switcher" id="switcher-bar"></div>
+<div id="all-panels"></div>
+
+<footer>
+  <div class="f-logo">UNIVERSE OF MIND</div>
+  <div class="f-motto">"The most beautiful thing we can experience is the mysterious." — Einstein</div>
+  <div class="f-copy">Philosophy · Psychology · Cosmology · Anthropology · History · Geography · Political Science · Economics · Sociology · Literature</div>
+</footer>
+
+<div class="modal-bg" id="modal">
+  <div class="modal">
+    <button class="m-close" onclick="closeModal()">✕</button>
+    <div class="m-title" id="m-title"></div>
+    <div class="m-sub" id="m-sub"></div>
+    <div class="m-body" id="m-body"></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// ═══════════════════════════════════════════════
+// SUBJECT DATABASE
+// ═══════════════════════════════════════════════
+const SUBJECTS = [
+{
+  id:'philosophy', name:'Philosophy', emoji:'⚗️',
+  eye:'Since 624 BC — The Eternal Inquiry',
+  title:'PHILO\nSOPHIA',
+  sub:'The systematic pursuit of truth, knowledge, existence, and value — humanity\'s oldest conversation with itself.',
+  quote:'"Wonder is the beginning of wisdom."',
+  cite:'— Socrates',
+  stats:[{n:'2,600',l:'Years of Inquiry'},{n:'6',l:'Core Branches'},{n:'50+',l:'Major Schools'},{n:'200+',l:'Key Thinkers'},{n:'∞',l:'Open Questions'}],
+  images:[
+    {url:'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/La_Scuola_di_Atene.jpg/800px-La_Scuola_di_Atene.jpg',cap:'School of Athens — Raphael · 1511'},
+    {url:'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/The_thinker%2C_Rodin.jpg/400px-The_thinker%2C_Rodin.jpg',cap:'The Thinker — Rodin · 1904'},
+    {url:'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Plato_Pio-Clemetino_Inv305.jpg/400px-Plato_Pio-Clemetino_Inv305.jpg',cap:'Plato — Roman Bust'},
+    {url:'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Aristotle_Altemps_Inv8575.jpg/400px-Aristotle_Altemps_Inv8575.jpg',cap:'Aristotle — Roman Bust'},
+    {url:'https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Bust_of_Socrates_Massimo.jpg/400px-Bust_of_Socrates_Massimo.jpg',cap:'Socrates — Bust'},
+    {url:'https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Immanuel_Kant_%28painted_portrait%29.jpg/400px-Immanuel_Kant_%28painted_portrait%29.jpg',cap:'Immanuel Kant — Portrait'},
+    {url:'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Nietzsche187a.jpg/400px-Nietzsche187a.jpg',cap:'Friedrich Nietzsche · 1882'},
+  ],
+  schools:[
+    {tab:'Ancient Western',cards:[
+      {era:'624–300 BC',icon:'🏛️',name:'Pre-Socratic Philosophy',region:'Ionia & Magna Graecia, Greece',desc:'The first philosophers replaced myth with reason, asking: what is the fundamental substance of all reality? They invented rational inquiry itself.',tags:['Thales','Heraclitus','Parmenides','Democritus','Pythagoras'],concepts:'Arche · Logos · Atomism · The One vs the Many · Flux'},
+      {era:'470–322 BC',icon:'⚗️',name:'Classical Greek Philosophy',region:'Athens, Greece',desc:'The golden age. Socrates turned philosophy inward; Plato built metaphysical systems of ideal Forms; Aristotle catalogued all of knowledge.',tags:['Socrates','Plato','Aristotle'],concepts:'Theory of Forms · Virtue Ethics · Dialectic · Four Causes · Eudaimonia'},
+      {era:'300 BC–200 AD',icon:'🌿',name:'Hellenistic Schools',region:'Athens, Alexandria, Rome',desc:'Four schools answered how to live well in an uncertain world: Epicureans sought pleasure; Stoics sought virtue; Skeptics suspended judgment.',tags:['Epicurus','Zeno of Citium','Pyrrho','Plotinus'],concepts:'Epicureanism · Stoicism · Skepticism · Neo-Platonism'},
+    ]},
+    {tab:'Medieval',cards:[
+      {era:'200–1400 AD',icon:'✝️',name:'Medieval Philosophy',region:'Europe, Islamic World, Byzantium',desc:'Faith and reason met. Scholasticism reconciled Greek philosophy — especially Aristotle — with Christian, Islamic, and Jewish theology.',tags:['Augustine','Aquinas','Avicenna','Averroes','Maimonides'],concepts:'Scholasticism · Natural Theology · Ontological Argument · Universals'},
+    ]},
+    {tab:'Early Modern',cards:[
+      {era:'1500–1800 AD',icon:'🌍',name:'Early Modern Philosophy',region:'France, Britain, Germany, Netherlands',desc:'The Scientific Revolution demanded new theories of knowledge. Rationalists trusted reason; Empiricists trusted experience; Kant synthesized both.',tags:['Descartes','Spinoza','Locke','Hume','Kant','Leibniz'],concepts:'Cogito Ergo Sum · Tabula Rasa · Categorical Imperative · Social Contract'},
+      {era:'1800–1900 AD',icon:'⚙️',name:'19th Century Philosophy',region:'Germany, Britain, Denmark',desc:'Hegel built vast historical systems; Marx inverted them materially; Nietzsche and Kierkegaard reacted with existential urgency.',tags:['Hegel','Marx','Nietzsche','Kierkegaard','Mill','Schopenhauer'],concepts:'Dialectics · Will to Power · Utilitarianism · Historical Materialism'},
+    ]},
+    {tab:'Eastern',cards:[
+      {era:'800 BC–present',icon:'🕉️',name:'Hindu Philosophy (Darshanas)',region:'Indian Subcontinent',desc:'Six classical schools of Hindu thought — Vedanta, Samkhya, Yoga, Nyaya, Vaisheshika, Mimamsa — offering unique views of consciousness and liberation.',tags:['Shankaracharya','Ramanuja','Madhva','Patanjali'],concepts:'Advaita · Maya · Atman/Brahman · Yoga · Nyaya Logic'},
+      {era:'600 BC–present',icon:'☯️',name:'Chinese Philosophy',region:'China — Hundred Schools Period',desc:'Confucianism focused on social harmony; Taoism on natural flow; Mohism on universal love; Legalism on state power.',tags:['Confucius','Laozi','Zhuangzi','Mencius','Mozi'],concepts:'Ren · Li · Tao · Wu Wei · Yin-Yang · Mandate of Heaven'},
+      {era:'500 BC–present',icon:'🪷',name:'Buddhist Philosophy',region:'India, Tibet, China, Japan',desc:'From the Buddha\'s inquiry into suffering, Buddhist philosophy developed extraordinary depth on the nature of self, consciousness, and liberation.',tags:['Nagarjuna','Vasubandhu','Dignaga','Dogen'],concepts:'Four Noble Truths · Anatman · Sunyata (Emptiness) · Madhyamaka'},
+    ]},
+    {tab:'Modern & Contemporary',cards:[
+      {era:'1880–present',icon:'🔬',name:'Analytic Philosophy',region:'Britain, Austria, USA',desc:'Emerging from Frege, Russell, and Wittgenstein — rigorous logical analysis of language, meaning, and argument. Dominant in Anglophone universities.',tags:['Frege','Russell','Wittgenstein','Quine','Kripke'],concepts:'Logical Atomism · Language Games · Vienna Circle · Possible Worlds'},
+      {era:'1850–present',icon:'🌑',name:'Existentialism',region:'Denmark, Germany, France',desc:'Confronting radical freedom and responsibility — the anxiety of choosing without a given essence in a universe indifferent to meaning.',tags:['Kierkegaard','Heidegger','Sartre','Camus','de Beauvoir'],concepts:'Existence Precedes Essence · Bad Faith · Dasein · The Absurd'},
+      {era:'1900–present',icon:'🌀',name:'Phenomenology',region:'Germany, France',desc:'Returns to pure structures of conscious experience — how things appear to us before any theoretical interpretation.',tags:['Husserl','Heidegger','Merleau-Ponty','Levinas'],concepts:'Intentionality · Epoché · Lifeworld · Embodiment · Temporality'},
+      {era:'1960–present',icon:'🧩',name:'Poststructuralism',region:'France, USA',desc:'Attacked stable meanings, unified subjects, and grand narratives. Power relations permeate all knowledge; meaning is always deferred.',tags:['Derrida','Foucault','Deleuze','Lyotard','Baudrillard'],concepts:'Deconstruction · Différance · Power/Knowledge · Simulacra · Rhizome'},
+    ]},
+  ],
+  branches:[
+    {icon:'⚖️',name:'Metaphysics',tag:'The study of ultimate reality',desc:'Metaphysics investigates the most fundamental questions about existence — what is real, what kinds of things exist, and the nature of space, time, causation, and mind.',questions:['What is the nature of reality?','Do we have free will?','What is consciousness?','What is time and space?','Does God exist?'],concepts:['Substance · Essence & Accident','Potentiality & Actuality','Free Will vs Determinism','Monism · Dualism · Pluralism','Idealism vs Realism'],thinkers:['Parmenides','Plato','Aristotle','Descartes','Leibniz','Kant','Heidegger','Chalmers'],detail:'Metaphysics divides into ontology (study of being), philosophical theology, and philosophical anthropology. Key debates: monism vs. dualism, idealism vs. materialism, and whether the future is fixed or open.'},
+    {icon:'🔍',name:'Epistemology',tag:'The theory of knowledge',desc:'How do we know what we know? What distinguishes knowledge from mere belief? Can we be certain of anything? These questions become urgent in skeptical scenarios.',questions:['What is knowledge?','Can we trust our senses?','What are the limits of reason?','Is certainty possible?','What is truth?'],concepts:['A priori vs A posteriori','Rationalism vs Empiricism','JTB Theory + Gettier Problems','Foundationalism & Coherentism','Skepticism · Contextualism'],thinkers:['Plato','Descartes','Locke','Hume','Kant','Russell','Gettier'],detail:'The central question: knowledge is justified true belief — but Gettier (1963) showed this is insufficient. Contemporary debates: externalism vs. internalism, virtue epistemology, social epistemology.'},
+    {icon:'🌿',name:'Ethics',tag:'The philosophy of morality',desc:'Ethics asks the most urgent practical question: how should we live? It examines the foundations of moral judgment, the nature of right and wrong, and the structure of a good human life.',questions:['What makes an action right or wrong?','What is the good life?','What do we owe to strangers?','Is morality relative?','What is justice?'],concepts:['Consequentialism (Utilitarianism)','Deontology (Kantian Ethics)','Virtue Ethics (Aristotle)','Moral Realism vs Anti-realism','The Trolley Problem'],thinkers:['Aristotle','Kant','Mill','Nietzsche','Rawls','Singer','Parfit'],detail:'Three great systematic theories: consequentialism (maximize good outcomes), deontology (act on universal duties), virtue ethics (cultivate excellent character). Modern ethics adds: bioethics, AI ethics, environmental ethics, global justice.'},
+    {icon:'💬',name:'Logic',tag:'The science of valid reasoning',desc:'Logic studies the rules governing valid inference — the conditions under which conclusions follow necessarily from premises. The skeleton of all rational thought.',questions:['What makes an argument valid?','What are the laws of thought?','Are there true contradictions?','What is the scope of formal logic?'],concepts:['Deductive vs Inductive Reasoning','Syllogism · Propositional Logic','Predicate Logic · Modal Logic','Gödel\'s Incompleteness Theorems','Paradoxes · Formal Fallacies'],thinkers:['Aristotle','Leibniz','Frege','Russell','Wittgenstein','Gödel','Tarski'],detail:'Aristotle invented formal logic. Frege and Russell revolutionized it in the 19th century. Gödel (1931) proved fundamental limits — no system powerful enough for arithmetic can prove its own consistency.'},
+    {icon:'🏛️',name:'Political Philosophy',tag:'Justice, power, and the ideal society',desc:'Examines the foundations of political authority, the nature of justice, individual rights against the state, and the ideal organization of human communities.',questions:['What justifies political authority?','What is justice?','What are natural rights?','When is civil disobedience justified?','Is democracy the best system?'],concepts:['Social Contract Theory','Natural Rights','Justice as Fairness (Rawls)','Liberalism vs Communitarianism','Democracy · Civil Disobedience'],thinkers:['Plato','Hobbes','Locke','Rousseau','Marx','Mill','Rawls','Nozick'],detail:'Plato\'s Republic is the most ambitious attempt to define justice. Hobbes: only a powerful sovereign prevents chaos. Locke: natural rights preexist government. Rawls\' "veil of ignorance" became the dominant liberal justice framework.'},
+    {icon:'✨',name:'Aesthetics',tag:'Beauty, art, and the sublime',desc:'Examines the nature of beauty, the experience of art, and the foundations of aesthetic judgment. Why does art matter? What makes something beautiful?',questions:['What is beauty?','Is aesthetic judgment subjective or objective?','What is the sublime?','Can art convey truth?'],concepts:['The Beautiful vs the Sublime','Mimesis (Representation)','Expression Theory of Art','Formalism · Aesthetic Experience','Institutional Theory of Art'],thinkers:['Plato','Aristotle','Hume','Kant','Hegel','Tolstoy','Dickie','Danto'],detail:'Plato: art is twice removed from reality. Aristotle rehabilitated tragedy. Kant analyzed the beautiful (purposive without purpose) and the sublime (overwhelming). Modern debates: art\'s value intrinsic or instrumental?'},
+  ],
+  timeline:[
+    {yr:'~624 BC',nm:'Thales of Miletus',tx:'First philosopher; water as fundamental substance; natural explanations replace myth.',q:'"Water is the principle of all things."'},
+    {yr:'563 BC',nm:'Siddhartha Gautama',tx:'Four Noble Truths; Eightfold Path; the root of suffering is craving.',q:'"What you think, you become."'},
+    {yr:'551 BC',nm:'Confucius',tx:'Ren, Li, social harmony; shaped East Asian civilization for 2,500 years.',q:'"It does not matter how slowly you go as long as you do not stop."'},
+    {yr:'470 BC',nm:'Socrates',tx:'The dialectical method; the examined life; executed for impiety in Athens.',q:'"The unexamined life is not worth living."'},
+    {yr:'428 BC',nm:'Plato',tx:'Theory of Forms; the Republic; Allegory of the Cave; founded the Academy.',q:'"Reality is created by the mind."'},
+    {yr:'384 BC',nm:'Aristotle',tx:'Systematized logic, ethics, science; Four Causes; eudaimonia (flourishing).',q:'"We are what we repeatedly do."'},
+    {yr:'788 AD',nm:'Adi Shankaracharya',tx:'Systematized Advaita Vedanta: Atman = Brahman; the world as maya (illusion).',q:'"Brahman alone is real."'},
+    {yr:'1225 AD',nm:'Thomas Aquinas',tx:'Synthesis of Aristotle and Christianity; Five Ways for God\'s existence; Natural Law.',q:'"The things that we love tell us what we are."'},
+    {yr:'1596 AD',nm:'René Descartes',tx:'Cogito ergo sum; systematic doubt; mind-body dualism; founded modern philosophy.',q:'"I think, therefore I am."'},
+    {yr:'1724 AD',nm:'Immanuel Kant',tx:'Categorical Imperative; transcendental idealism; the limits and conditions of reason.',q:'"The starry heavens above, the moral law within."'},
+    {yr:'1844 AD',nm:'Friedrich Nietzsche',tx:'God is dead; Will to Power; Übermensch; revaluation of all values.',q:'"That which does not kill us makes us stronger."'},
+    {yr:'1905 AD',nm:'Jean-Paul Sartre',tx:'Existence precedes essence; radical freedom and responsibility; bad faith.',q:'"Existence precedes essence."'},
+    {yr:'1926 AD',nm:'Michel Foucault',tx:'Power/knowledge; genealogy; how institutions produce docile bodies and subjects.',q:'"Knowledge is not for knowing: knowledge is for cutting."'},
+  ],
+  thinkers:[
+    {n:'Socrates',l:'470–399 BC',o:'Athens',s:'Classical Greek',d:'Father of Western ethics; the examined life; Socratic method of questioning.',q:'"The only true wisdom is knowing you know nothing."'},
+    {n:'Plato',l:'428–348 BC',o:'Athens',s:'Classical Greek',d:'Theory of Forms; ideal state; immortality of soul; Allegory of the Cave.',q:'"At the touch of love, everyone becomes a poet."'},
+    {n:'Aristotle',l:'384–322 BC',o:'Stagira',s:'Classical Greek',d:'Logic, ethics, biology, politics. The philosopher of common sense.',q:'"We are what we repeatedly do."'},
+    {n:'Epicurus',l:'341–270 BC',o:'Samos',s:'Epicureanism',d:'Tranquility and simple pleasure as the highest good; friendship; ataraxia.',q:'"Death is nothing to us."'},
+    {n:'Marcus Aurelius',l:'121–180 AD',o:'Rome',s:'Stoicism',d:'Philosopher-emperor; private Stoic meditations; duty, virtue, and impermanence.',q:'"You have power over your mind — not outside events."'},
+    {n:'Adi Shankaracharya',l:'788–820 AD',o:'Kerala, India',s:'Advaita Vedanta',d:'Atman = Brahman; the world as maya; systematized non-dualism.',q:'"Brahman alone is real."'},
+    {n:'Thomas Aquinas',l:'1225–1274',o:'Aquino, Italy',s:'Scholasticism',d:'Aristotle + Christianity; Five Ways; natural law theory.',q:'"The things that we love tell us what we are."'},
+    {n:'René Descartes',l:'1596–1650',o:'France',s:'Rationalism',d:'Cogito ergo sum; systematic doubt; founded modern philosophy.',q:'"I think, therefore I am."'},
+    {n:'Baruch Spinoza',l:'1632–1677',o:'Amsterdam',s:'Rationalism',d:'God = Nature; substance monism; ethics written geometrically.',q:'"The highest activity a human being can attain is learning."'},
+    {n:'David Hume',l:'1711–1776',o:'Edinburgh',s:'Empiricism',d:'Causation as habit; skepticism; the problem of induction.',q:'"Reason is the slave of the passions."'},
+    {n:'Immanuel Kant',l:'1724–1804',o:'Königsberg',s:'German Idealism',d:'Categorical Imperative; transcendental idealism; duty ethics.',q:'"The starry heavens above, the moral law within."'},
+    {n:'G.W.F. Hegel',l:'1770–1831',o:'Stuttgart',s:'German Idealism',d:'Dialectic; Absolute Spirit; history as reason unfolding in time.',q:'"The owl of Minerva spreads its wings at dusk."'},
+    {n:'Friedrich Nietzsche',l:'1844–1900',o:'Germany',s:'Existentialism',d:'God is dead; Will to Power; Übermensch; eternal recurrence.',q:'"That which does not kill us makes us stronger."'},
+    {n:'Søren Kierkegaard',l:'1813–1855',o:'Denmark',s:'Existentialism',d:'Father of existentialism; leap of faith; three stages of existence.',q:'"Life must be lived forward but understood backward."'},
+    {n:'Karl Marx',l:'1818–1883',o:'Germany',s:'Historical Materialism',d:'Class struggle; alienation; the point is to change the world.',q:'"Philosophers interpret the world; the point is to change it."'},
+    {n:'Martin Heidegger',l:'1889–1976',o:'Germany',s:'Phenomenology',d:'Being and Time; Dasein; thrownness; authenticity; Being-toward-death.',q:'"Language is the house of Being."'},
+    {n:'Ludwig Wittgenstein',l:'1889–1951',o:'Vienna',s:'Analytic Philosophy',d:'Language games; picture theory; the limits of language.',q:'"Whereof one cannot speak, thereof one must be silent."'},
+    {n:'Jean-Paul Sartre',l:'1905–1980',o:'Paris',s:'Existentialism',d:'Existence precedes essence; radical freedom; bad faith.',q:'"Existence precedes essence."'},
+    {n:'Simone de Beauvoir',l:'1908–1986',o:'Paris',s:'Feminist Existentialism',d:'"One is not born, but becomes, a woman." Founding feminist philosophy.',q:'"One is not born, but rather becomes, a woman."'},
+    {n:'Albert Camus',l:'1913–1960',o:'Algeria',s:'Absurdism',d:'The Absurd; revolt against meaninglessness; Sisyphus must be imagined happy.',q:'"One must imagine Sisyphus happy."'},
+    {n:'Michel Foucault',l:'1926–1984',o:'France',s:'Post-Structuralism',d:'Power/knowledge; genealogy; how institutions normalize and discipline.',q:'"Knowledge is not for knowing: knowledge is for cutting."'},
+    {n:'Jacques Derrida',l:'1930–2004',o:'Algeria',s:'Deconstruction',d:'Deconstruction; différance; there is nothing outside the text.',q:'"There is nothing outside the text."'},
+    {n:'Laozi',l:'6th c. BC',o:'China',s:'Taoism',d:'Mythical author of the Tao Te Ching; wu wei; the Tao that can be named is not eternal.',q:'"A journey of a thousand miles begins with a single step."'},
+    {n:'Nagarjuna',l:'~150 AD',o:'South India',s:'Madhyamaka Buddhism',d:'All phenomena are empty of inherent existence; founder of Madhyamaka.',q:'"All things are empty of self-nature."'},
+  ],
+  books:{
+    'Start Here':[
+      {l:'b',t:'Sophie\'s World',a:'Jostein Gaarder · 1991',w:'History of philosophy as an enchanting novel. The perfect first book.'},
+      {l:'b',t:'The Story of Philosophy',a:'Will Durant · 1926',w:'Great philosophers through beautiful biography. Reads like literature.'},
+      {l:'b',t:'The Problems of Philosophy',a:'Bertrand Russell · 1912',w:'Best single-sitting introduction to epistemology and metaphysics.'},
+      {l:'b',t:'What Does It All Mean?',a:'Thomas Nagel · 1987',w:'Nine core puzzles explored with extraordinary clarity. Zero jargon.'},
+    ],
+    'Ancient':[
+      {l:'e',t:'The Republic',a:'Plato · ~375 BC',w:'Justice, ideal state, Theory of Forms, Allegory of Cave. Most influential book ever.'},
+      {l:'e',t:'Nicomachean Ethics',a:'Aristotle · ~350 BC',w:'Eudaimonia, virtue as mean, friendship. Foundation of Western ethics.'},
+      {l:'i',t:'Meditations',a:'Marcus Aurelius · 170 AD',w:'Stoic journal of a philosopher-emperor. Actually useful daily.'},
+      {l:'i',t:'Letters from a Stoic',a:'Seneca · ~65 AD',w:'Most readable ancient philosopher. Start with Letter I on time.'},
+    ],
+    'Eastern':[
+      {l:'e',t:'Tao Te Ching',a:'Laozi · ~400 BC',w:'81 poems on the Way. One of the most translated books ever. Lifetime of contemplation.'},
+      {l:'e',t:'The Bhagavad Gita',a:'Vyasa · ~200 BC',w:'Duty, self, karma, liberation. Complete philosophy in 700 verses.'},
+      {l:'e',t:'The Analects',a:'Confucius · ~500 BC',w:'Foundation of Chinese civilization. Read one entry daily.'},
+      {l:'i',t:'Zhuangzi',a:'Zhuangzi · ~300 BC',w:'Paradoxes and stories on freedom. The butterfly dream is here.'},
+    ],
+    'Modern':[
+      {l:'e',t:'Meditations on First Philosophy',a:'Descartes · 1641',w:'Six meditations that founded modern philosophy. Cogito ergo sum.'},
+      {l:'e',t:'Critique of Pure Reason',a:'Kant · 1781',w:'Most important work of the last 400 years. Read Prolegomena first.'},
+      {l:'i',t:'Beyond Good and Evil',a:'Nietzsche · 1886',w:'Master-slave morality. Will to Power. Perspectivism.'},
+      {l:'i',t:'Either/Or',a:'Kierkegaard · 1843',w:'Aesthetic and ethical stages of life. Part literature, part philosophy.'},
+    ],
+    'Contemporary':[
+      {l:'i',t:'Being and Nothingness',a:'Sartre · 1943',w:'Freedom, consciousness, bad faith. The existentialist magnum opus.'},
+      {l:'i',t:'The Myth of Sisyphus',a:'Camus · 1942',w:'The absurd; revolt; one must imagine Sisyphus happy.'},
+      {l:'i',t:'A Theory of Justice',a:'Rawls · 1971',w:'Veil of ignorance; justice as fairness. Most important political philosophy since Kant.'},
+      {l:'i',t:'Discipline and Punish',a:'Foucault · 1975',w:'How prisons model modern society. The Panopticon. Essential.'},
+    ],
+    'Advanced':[
+      {l:'a',t:'Being and Time',a:'Heidegger · 1927',w:'Most profound 20th-century work. Dasein, care, authenticity, temporality.'},
+      {l:'a',t:'Philosophical Investigations',a:'Wittgenstein · 1953',w:'Language as form of life. Most influential analytic philosophy work.'},
+      {l:'a',t:'Ethics',a:'Spinoza · 1677',w:'Philosophy written as Euclidean geometry. God = Nature. Breathtaking.'},
+    ],
+  },
+  path:[
+    {n:'01',ph:'Phase I — 1–3 Months',ti:'First Questions',de:'Build your map before diving deep. These books introduce philosophy painlessly.',bks:['Sophie\'s World','Problems of Philosophy','Meditations — Aurelius']},
+    {n:'02',ph:'Phase II — 3–9 Months',ti:'Ancient Foundations',de:'Western philosophy is "footnotes to Plato." Eastern thought reaches equally deep.',bks:['Plato\'s Dialogues','Nicomachean Ethics','Tao Te Ching','The Analects','Bhagavad Gita']},
+    {n:'03',ph:'Phase III — 9–18 Months',ti:'The Modern Turn',de:'Descartes, Hume, and Kant define modern philosophy. These changed everything.',bks:['Meditations — Descartes','Enquiry — Hume','Groundwork — Kant','Beyond Good and Evil']},
+    {n:'04',ph:'Phase IV — 18–30 Months',ti:'Existentialism & Continental',de:'The 20th century\'s encounter with meaninglessness, freedom, and power.',bks:['Myth of Sisyphus','Being and Nothingness','The Second Sex','Discipline and Punish']},
+    {n:'05',ph:'Phase V — 30+ Months',ti:'The Difficult Texts',de:'Now you are prepared for the most demanding works. Each transforms you.',bks:['Critique of Pure Reason','Being and Time','Philosophical Investigations','Ethics — Spinoza']},
+  ],
+},
+// ───────────────────────────────────────────────
+{
+  id:'psychology', name:'Psychology', emoji:'🧠',
+  eye:'Since 1879 — The Science of Mind',
+  title:'PSYCHO\nLOGY',
+  sub:'The scientific study of behavior and mind — from the depths of the unconscious to the heights of human potential.',
+  quote:'"Until you make the unconscious conscious, it will direct your life and you will call it fate."',
+  cite:'— Carl Jung',
+  stats:[{n:'1879',l:'Founded'},{n:'8',l:'Major Schools'},{n:'300+',l:'Cognitive Biases'},{n:'86B',l:'Brain Neurons'},{n:'∞',l:'Human Complexity'}],
+  images:[
+    {url:'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Sigmund_Freud%2C_by_Max_Halberstadt_%281921%29.jpg/400px-Sigmund_Freud%2C_by_Max_Halberstadt_%281921%29.jpg',cap:'Sigmund Freud — Father of Psychoanalysis'},
+    {url:'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Carl_Jung_%281875-1961%29.jpg/400px-Carl_Jung_%281875-1961%29.jpg',cap:'Carl Jung — Analytical Psychology'},
+    {url:'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Abraham_Maslow.jpg/400px-Abraham_Maslow.jpg',cap:'Abraham Maslow — Hierarchy of Needs'},
+    {url:'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Ivan_Pavlov_NLM3.jpg/400px-Ivan_Pavlov_NLM3.jpg',cap:'Ivan Pavlov — Classical Conditioning'},
+    {url:'https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/B.F._Skinner_at_Harvard_circa_1950.jpg/400px-B.F._Skinner_at_Harvard_circa_1950.jpg',cap:'B.F. Skinner — Behaviorism'},
+    {url:'https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Smiley.svg/400px-Smiley.svg.png',cap:'The Science of Human Wellbeing'},
+  ],
+  schools:[
+    {tab:'Psychoanalytic',cards:[
+      {era:'1895–present',icon:'🛋️',name:'Psychoanalysis (Freud)',region:'Vienna, Austria',desc:'The unconscious drives human behavior. Dream analysis, free association, and the therapeutic relationship reveal hidden motivations.',tags:['Freud','Anna Freud','Melanie Klein','Lacan'],concepts:'Id · Ego · Superego · Repression · Dream Analysis · Oedipus Complex'},
+      {era:'1912–present',icon:'🔵',name:'Analytical Psychology (Jung)',region:'Zürich, Switzerland',desc:'The unconscious contains a collective layer of archetypes: universal patterns shared across cultures. Individuation is the lifelong process of becoming fully oneself.',tags:['Carl Jung','Marie-Louise von Franz','James Hillman'],concepts:'Collective Unconscious · Archetypes · Shadow · Individuation · Synchronicity'},
+    ]},
+    {tab:'Behaviorism',cards:[
+      {era:'1913–present',icon:'🔄',name:'Behaviorism',region:'USA, Russia',desc:'Psychology as rigorous science focuses only on observable behavior. Conditioning and reinforcement explain how organisms learn.',tags:['Watson','Pavlov','Skinner','Thorndike'],concepts:'Classical Conditioning · Operant Conditioning · Reinforcement Schedules · Behavior Modification'},
+    ]},
+    {tab:'Cognitive & Humanistic',cards:[
+      {era:'1956–present',icon:'🧩',name:'Cognitive Psychology',region:'USA, UK',desc:'Mind as information processor. Attention, memory, perception, language, and problem-solving studied scientifically.',tags:['Neisser','Chomsky','Kahneman','Tversky','Baddeley'],concepts:'Working Memory · Cognitive Biases · Heuristics · Schema · Executive Function'},
+      {era:'1950–present',icon:'🌱',name:'Humanistic Psychology',region:'USA',desc:'The "third force" — rejecting Freud\'s pathology and Skinner\'s mechanism. Focuses on healthy personality, growth, free will, and self-actualization.',tags:['Maslow','Rogers','Viktor Frankl','Rollo May'],concepts:'Hierarchy of Needs · Self-Actualization · Peak Experiences · Person-Centered Therapy'},
+    ]},
+    {tab:'Modern',cards:[
+      {era:'1960–present',icon:'🤝',name:'Social Psychology',region:'Global',desc:'How individuals think, feel, and behave in the presence of others. From conformity to obedience, love to prejudice.',tags:['Milgram','Zimbardo','Asch','Festinger','Cialdini'],concepts:'Conformity · Obedience · Cognitive Dissonance · Social Identity · Attribution Theory'},
+      {era:'1998–present',icon:'⚡',name:'Positive Psychology',region:'USA, Global',desc:'Founded by Seligman — the science of flourishing. Wellbeing, strengths, flow, gratitude, and meaning.',tags:['Seligman','Csikszentmihalyi','Dweck','Duckworth'],concepts:'PERMA Model · Flow · Character Strengths · Growth Mindset · Resilience'},
+      {era:'1960–present',icon:'🧠',name:'Neuroscience & Biological',region:'Global',desc:'How the brain, nervous system, hormones, and genes produce behavior. From neurotransmitters to neuroplasticity.',tags:['Damasio','LeDoux','Porges','van der Kolk'],concepts:'Neurotransmitters · Neuroplasticity · Limbic System · Mirror Neurons · Polyvagal Theory'},
+    ]},
+  ],
+  branches:[
+    {icon:'🛋️',name:'Psychoanalysis',tag:'The unconscious and its dynamics',desc:'Freud\'s founding tradition explores unconscious drives, wishes, and conflicts that shape behavior through dream analysis, free association, and the therapeutic relationship.',questions:['What role does the unconscious play?','How do early experiences shape adult life?','What are defense mechanisms?','How does transference work?'],concepts:['Id, Ego, Superego','Unconscious · Repression','Defense Mechanisms','Dream Analysis · Free Association','Oedipus Complex · Libido'],thinkers:['Sigmund Freud','Anna Freud','Carl Jung','Melanie Klein','Donald Winnicott'],detail:'Freud proposed the mind has three levels: conscious, preconscious, and unconscious. The personality structure: id (primal drives), ego (reality principle), superego (moral conscience). Neurotic symptoms are compromises between unconscious wish and repression.'},
+    {icon:'🧩',name:'Cognitive Science',tag:'Mind as information processor',desc:'The cognitive revolution restored mental processes to psychology. Mind is an information-processing system — attention, memory, and reasoning studied through experiments and models.',questions:['How does memory work?','What are the limits of attention?','What are cognitive biases?','How is language processed?'],concepts:['Working Memory Model','Long-term Memory Types','Cognitive Biases (300+)','System 1 vs System 2 Thinking','Heuristics · Mental Models'],thinkers:['George Miller','Ulric Neisser','Daniel Kahneman','Amos Tversky','Alan Baddeley'],detail:'Kahneman and Tversky\'s work on cognitive biases transformed economics and policy. System 1 (fast, automatic) vs System 2 (slow, deliberate) thinking explains why humans make predictable errors. The mind is not a rational calculator — it\'s an evolved heuristic machine.'},
+    {icon:'🌱',name:'Humanistic Psychology',tag:'Growth, potential, self-actualization',desc:'The "third force" in psychology — focusing on healthy personality, subjective experience, free will, and the drive toward self-actualization. Founded by Maslow and Rogers.',questions:['What is the hierarchy of needs?','What does it mean to self-actualize?','What is unconditional positive regard?','How does meaning affect mental health?'],concepts:['Hierarchy of Needs (Maslow)','Self-Actualization · Peak Experiences','Person-Centered Therapy (Rogers)','Unconditional Positive Regard','Existential Positive Psychology'],thinkers:['Abraham Maslow','Carl Rogers','Rollo May','Viktor Frankl','Erich Fromm'],detail:'Maslow\'s hierarchy — physiological, safety, love, esteem, self-actualization — became one of psychology\'s most recognized frameworks. Rogers showed that a warm, genuine, empathic therapeutic relationship is itself curative. Frankl built logotherapy on finding meaning as the primary human drive.'},
+    {icon:'🤝',name:'Social Psychology',tag:'How others shape the self',desc:'Examines how individuals think, feel, and behave in the presence of others. Reveals how profoundly social context shapes individual psychology.',questions:['Why do people conform?','What drives obedience to authority?','How does group dynamics affect us?','What causes prejudice?'],concepts:['Conformity (Asch)','Obedience (Milgram)','Bystander Effect','Cognitive Dissonance','Social Identity Theory · Persuasion'],thinkers:['Solomon Asch','Stanley Milgram','Philip Zimbardo','Leon Festinger','Robert Cialdini'],detail:'Milgram\'s obedience experiments (1961): 65% of ordinary Americans would administer potentially lethal shocks when instructed by an authority. Zimbardo\'s Stanford Prison Experiment demonstrated how roles and situations transform behavior. These findings permanently changed how we understand evil.'},
+    {icon:'⚡',name:'Positive Psychology',tag:'The science of flourishing',desc:'Founded by Seligman in 1998 — scientifically studies what makes life worth living: wellbeing, strengths, resilience, flow, gratitude, and meaning.',questions:['What is wellbeing?','What are character strengths?','What is flow?','Can happiness be cultivated?'],concepts:['PERMA Model','Flow (Csikszentmihalyi)','Character Strengths (VIA)','Growth Mindset (Dweck)','Post-traumatic Growth'],thinkers:['Martin Seligman','Mihaly Csikszentmihalyi','Carol Dweck','Angela Duckworth','Barbara Fredrickson'],detail:'Csikszentmihalyi\'s "flow" — optimal experience when challenge matches skill — transformed design, education, and work. Dweck\'s growth mindset research showed believing abilities are developable leads to dramatically better outcomes. Duckworth\'s "grit" research: persistence predicts success better than talent.'},
+    {icon:'🧠',name:'Neuroscience',tag:'Brain, biology, and behavior',desc:'Examines how the brain, nervous system, hormones, and genetics produce behavior and experience. Grounds psychology in the physical substrate of mind.',questions:['How do neurotransmitters affect mood?','What is neuroplasticity?','How does trauma change the brain?','What is consciousness?'],concepts:['Neurotransmitters (Dopamine, Serotonin)','Neuroplasticity · Epigenetics','Limbic System · Prefrontal Cortex','Mirror Neurons','Polyvagal Theory'],thinkers:['Santiago Ramón y Cajal','Antonio Damasio','Joseph LeDoux','Stephen Porges','Bessel van der Kolk'],detail:'The brain contains ~86 billion neurons connected by ~100 trillion synapses. Modern neuroscience shows the brain is massively plastic — experience literally rewires neural circuitry. Van der Kolk\'s work on trauma showed traumatic experiences are encoded in the body\'s nervous system, not just as memories.'},
+  ],
+  timeline:[
+    {yr:'1879',nm:'Wilhelm Wundt',tx:'Founded first psychology laboratory in Leipzig — psychology becomes a science.',q:'"Psychology has a long past, but only a short history."'},
+    {yr:'1890',nm:'William James',tx:'Principles of Psychology; stream of consciousness; pragmatism in mind.',q:'"Act as if what you do makes a difference. It does."'},
+    {yr:'1900',nm:'Sigmund Freud',tx:'The Interpretation of Dreams — the royal road to the unconscious.',q:'"Dreams are the royal road to the unconscious."'},
+    {yr:'1906',nm:'Ivan Pavlov',tx:'Classical conditioning in dogs — Nobel Prize; foundation of behaviorism.',q:'"Don\'t become a mere recorder of facts."'},
+    {yr:'1913',nm:'John Watson',tx:'"Psychology as the Behaviorist Views It" — behavior only, no inner mind.',q:'"Give me a dozen healthy infants."'},
+    {yr:'1921',nm:'Carl Jung',tx:'Psychological Types; collective unconscious; archetypes; individuation.',q:'"Until you make the unconscious conscious, it will direct your life."'},
+    {yr:'1943',nm:'Abraham Maslow',tx:'Hierarchy of Needs; self-actualization; humanistic psychology.',q:'"What a man can be, he must be."'},
+    {yr:'1951',nm:'Carl Rogers',tx:'Client-centered therapy; unconditional positive regard.',q:'"When I accept myself just as I am, then I can change."'},
+    {yr:'1956',nm:'Cognitive Revolution',tx:'Miller, Chomsky, Newell: mind as information processor — cognitivism born.',q:'"The magical number seven, plus or minus two." — Miller'},
+    {yr:'1961',nm:'Stanley Milgram',tx:'Obedience experiments — 65% would administer lethal shocks under authority.',q:'"Ordinary people can commit evil acts under the right circumstances."'},
+    {yr:'1967',nm:'Aaron Beck',tx:'Cognitive Behavioral Therapy — thoughts drive emotions and behavior.',q:'"It is not the situation but the meaning attached to it."'},
+    {yr:'1998',nm:'Martin Seligman',tx:'Positive Psychology founded — the science of flourishing and wellbeing.',q:'"Wellbeing cannot exist just in your own head."'},
+    {yr:'2002',nm:'Kahneman Nobel Prize',tx:'Behavioral economics; System 1 vs 2; cognitive biases recognized globally.',q:'"Nothing is as important as you think it is while you are thinking about it."'},
+  ],
+  thinkers:[
+    {n:'Sigmund Freud',l:'1856–1939',o:'Austria',s:'Psychoanalysis',d:'Unconscious, id/ego/superego, dream analysis, repression, Oedipus complex.',q:'"The unconscious is the true psychical reality."'},
+    {n:'Carl Jung',l:'1875–1961',o:'Switzerland',s:'Analytical Psychology',d:'Collective unconscious, archetypes, individuation, shadow, synchronicity.',q:'"Until you make the unconscious conscious, it will direct your life."'},
+    {n:'William James',l:'1842–1910',o:'USA',s:'Functionalism',d:'Stream of consciousness; emotions; pragmatism; varieties of religious experience.',q:'"Act as if what you do makes a difference."'},
+    {n:'Ivan Pavlov',l:'1849–1936',o:'Russia',s:'Behaviorism',d:'Classical conditioning; conditioned reflexes; Nobel Prize 1904.',q:'"Don\'t become a mere recorder of facts."'},
+    {n:'B.F. Skinner',l:'1904–1990',o:'USA',s:'Radical Behaviorism',d:'Operant conditioning; reinforcement schedules; behavior shaped by consequences.',q:'"The consequences of behavior determine the probability of recurrence."'},
+    {n:'Abraham Maslow',l:'1908–1970',o:'USA',s:'Humanistic Psychology',d:'Hierarchy of needs; self-actualization; peak experiences; positive psychology.',q:'"What a man can be, he must be."'},
+    {n:'Carl Rogers',l:'1902–1987',o:'USA',s:'Humanistic Psychology',d:'Person-centered therapy; unconditional positive regard; fully functioning person.',q:'"The curious paradox is that when I accept myself just as I am, I can change."'},
+    {n:'Viktor Frankl',l:'1905–1997',o:'Austria',s:'Logotherapy',d:'Meaning as primary drive; Man\'s Search for Meaning; Holocaust survivor.',q:'"Between stimulus and response there is a space. In that space is our power."'},
+    {n:'Daniel Kahneman',l:'1934–2024',o:'Israel/USA',s:'Behavioral Economics',d:'System 1 & 2 thinking; cognitive biases; prospect theory; Nobel Prize 2002.',q:'"Nothing is as important as you think it is while thinking about it."'},
+    {n:'Martin Seligman',l:'1942–',o:'USA',s:'Positive Psychology',d:'Founded positive psychology; PERMA model; learned helplessness; flourishing.',q:'"Wellbeing cannot exist just in your own head."'},
+    {n:'Mihaly Csikszentmihalyi',l:'1934–2021',o:'Hungary/USA',s:'Positive Psychology',d:'Flow; optimal experience; challenge-skill balance; creative fulfillment.',q:'"The best moments occur when a person\'s body or mind is stretched to its limits."'},
+    {n:'Carol Dweck',l:'1946–',o:'USA',s:'Educational Psychology',d:'Fixed vs. growth mindset; the power of "yet"; praise process not intelligence.',q:'"Effort is what ignites that ability."'},
+  ],
+  books:{
+    'Start Here':[
+      {l:'b',t:"Man's Search for Meaning",a:'Viktor Frankl · 1946',w:'Holocaust survivor finds meaning in suffering. Most important psychology book to start with.'},
+      {l:'b',t:'Thinking, Fast and Slow',a:'Daniel Kahneman · 2011',w:'System 1 vs 2; cognitive biases; behavioral economics. Mandatory reading.'},
+      {l:'b',t:'The Body Keeps the Score',a:'Bessel van der Kolk · 2014',w:'How trauma lives in the body. Transformed understanding of trauma and healing.'},
+      {l:'b',t:'Flow',a:'Mihaly Csikszentmihalyi · 1990',w:'Optimal experience; when challenge meets skill. Genuinely transformative.'},
+      {l:'b',t:'Mindset',a:'Carol Dweck · 2006',w:'Fixed vs. growth mindset. Will change how you raise children and lead organizations.'},
+    ],
+    'Psychoanalytic':[
+      {l:'i',t:'The Interpretation of Dreams',a:'Freud · 1900',w:'The royal road to the unconscious. Freud\'s masterwork.'},
+      {l:'i',t:'Modern Man in Search of a Soul',a:'Carl Jung · 1933',w:'Best accessible Jung. Soul, meaning, therapy, and spiritual crisis of modernity.'},
+      {l:'i',t:'On Becoming a Person',a:'Carl Rogers · 1961',w:'Client-centered therapy; what it means to be fully human.'},
+    ],
+    'Social & Cognitive':[
+      {l:'i',t:'Influence',a:'Robert Cialdini · 1984',w:'Six principles of persuasion. Most practical psychology book ever written.'},
+      {l:'i',t:'Obedience to Authority',a:'Milgram · 1974',w:'The shocking experiments. What they reveal about ordinary evil.'},
+      {l:'i',t:'Predictably Irrational',a:'Dan Ariely · 2008',w:'How irrational forces shape our decisions. Accessible and fascinating.'},
+    ],
+    'Advanced':[
+      {l:'a',t:'Principles of Psychology',a:'William James · 1890',w:'The masterwork that founded American psychology. Stream of consciousness is here.'},
+      {l:'a',t:'The Archetypes and the Collective Unconscious',a:'Carl Jung · 1934',w:'Jung\'s technical formulation of archetypes. Dense but essential.'},
+      {l:'a',t:'Affect Regulation and the Origin of the Self',a:'Alan Schore · 1994',w:'How early attachment shapes the developing brain. Foundational neuroscience of self.'},
+    ],
+  },
+  path:[
+    {n:'01',ph:'Phase I — Start',ti:'Human Nature & Meaning',de:'Begin with books that show why psychology matters — for your own life first.',bks:["Man's Search for Meaning",'Thinking Fast and Slow','Flow']},
+    {n:'02',ph:'Phase II — 2–4 Months',ti:'The Unconscious',de:'Understand the psychoanalytic tradition — Freud and Jung remain essential even if contested.',bks:['Interpretation of Dreams','Modern Man in Search of a Soul','On Becoming a Person']},
+    {n:'03',ph:'Phase III — 4–8 Months',ti:'Behavior & Cognition',de:'The scientific backbone: how we learn, decide, and get it wrong.',bks:['Influence','Predictably Irrational','The Social Animal','Obedience to Authority']},
+    {n:'04',ph:'Phase IV — Advanced',ti:'Foundations & Theory',de:'For those who want to truly understand the discipline at its deepest.',bks:['Principles of Psychology','Archetypes — Jung','Divided Self — Laing']},
+  ],
+},
+// ───────────────────────────────────────────────
+{
+  id:'cosmology', name:'Cosmology', emoji:'🌌',
+  eye:'13.8 Billion Years — The Great Story',
+  title:'COSMO\nLOGY',
+  sub:'The science and philosophy of the cosmos — its origin, structure, evolution, and ultimate fate. The largest questions ever asked.',
+  quote:'"The cosmos is within us. We are made of star-stuff."',
+  cite:'— Carl Sagan',
+  stats:[{n:'13.8B',l:'Years Old'},{n:'93B',l:'Light Years Wide'},{n:'2T',l:'Galaxies'},{n:'96%',l:'Dark Matter+Energy'},{n:'?',l:'Ultimate Fate'}],
+  images:[
+    {url:'https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Hubble_ultra_deep_field.jpg/800px-Hubble_ultra_deep_field.jpg',cap:'Hubble Ultra Deep Field — 10,000 Galaxies'},
+    {url:'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Hubble_Pillars_of_Creation_2014_HST_WFC3-UVIS_full-res_denoised.jpg/400px-Hubble_Pillars_of_Creation_2014_HST_WFC3-UVIS_full-res_denoised.jpg',cap:'Pillars of Creation — Eagle Nebula'},
+    {url:'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Albert_Einstein_Head.jpg/400px-Albert_Einstein_Head.jpg',cap:'Albert Einstein — General Relativity'},
+    {url:'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Stephen_Hawking.StarChild.jpg/400px-Stephen_Hawking.StarChild.jpg',cap:'Stephen Hawking — Black Holes & Time'},
+    {url:'https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Crab_Nebula.jpg/400px-Crab_Nebula.jpg',cap:'Crab Nebula — Supernova Remnant'},
+    {url:'https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Andromeda_Galaxy_%28with_h-alpha%29.jpg/800px-Andromeda_Galaxy_%28with_h-alpha%29.jpg',cap:'Andromeda Galaxy — Our Nearest Neighbour'},
+  ],
+  schools:[
+    {tab:'Ancient Cosmology',cards:[
+      {era:'600 BC–200 AD',icon:'🌍',name:'Ancient Cosmologies',region:'Greece, India, China, Middle East',desc:'Every civilization built a cosmology — a story of the universe\'s origin and structure. Greek atomists, Hindu cyclic time, Chinese correlative cosmology.',tags:['Thales','Democritus','Anaximander','Aryabhata'],concepts:'Geocentrism · Atomic Universe · Cyclic Time · Celestial Spheres'},
+      {era:'1543 AD',icon:'☀️',name:'Copernican Revolution',region:'Poland, Italy',desc:'Copernicus placed the Sun at the center; Galileo confirmed it telescopically; Kepler gave it mathematical laws. Humanity removed itself from the center.',tags:['Copernicus','Galileo','Kepler','Tycho Brahe'],concepts:'Heliocentrism · Elliptical Orbits · Empirical Astronomy · Mathematical Laws'},
+    ]},
+    {tab:'Modern Cosmology',cards:[
+      {era:'1687–1915',icon:'🍎',name:'Newtonian & Einsteinian',region:'England, Germany, Switzerland',desc:'Newton\'s universal gravitation unified celestial and terrestrial mechanics. Einstein\'s General Relativity replaced gravity with curved spacetime.',tags:['Newton','Einstein','Lorentz','Minkowski'],concepts:'Universal Gravitation · Special Relativity · General Relativity · Spacetime Curvature · E=mc²'},
+      {era:'1927–present',icon:'💥',name:'Big Bang Cosmology',region:'Global',desc:'Lemaître proposed the expanding universe; Hubble confirmed it; CMB discovery clinched the Big Bang. The most successful scientific theory ever devised.',tags:['Lemaître','Hubble','Gamow','Penzias','Wilson','Guth'],concepts:'Expanding Universe · CMB · Nucleosynthesis · Inflation · Baryon Asymmetry'},
+    ]},
+    {tab:'Frontier Physics',cards:[
+      {era:'1974–present',icon:'⚫',name:'Black Holes & Singularities',region:'Global',desc:'Regions where gravity is so extreme nothing can escape — not even light. Hawking showed they evaporate through quantum radiation, creating the information paradox.',tags:['Hawking','Penrose','Thorne','Bekenstein'],concepts:'Event Horizon · Hawking Radiation · Information Paradox · Singularities · Gravitational Waves'},
+      {era:'1998–present',icon:'🌑',name:'Dark Matter & Dark Energy',region:'Global',desc:'96% of the universe is invisible to us. Dark matter holds galaxies together; dark energy drives accelerating expansion. Both remain completely unexplained.',tags:['Vera Rubin','Zwicky','Perlmutter','Schmidt','Riess'],concepts:'Dark Matter · Dark Energy · Cosmological Constant · Galaxy Rotation Curves · Accelerating Expansion'},
+      {era:'1981–present',icon:'🌐',name:'Multiverse & Quantum Cosmology',region:'Global',desc:'Inflation predicts a multiverse of bubble universes; Many-Worlds quantum mechanics branches reality at every event; string theory predicts vast landscape of universes.',tags:['Everett','Linde','Tegmark','Carroll','Susskind'],concepts:'Eternal Inflation · Many-Worlds · Anthropic Principle · Fine-Tuning · String Landscape'},
+    ]},
+  ],
+  branches:[
+    {icon:'💥',name:'Big Bang Cosmology',tag:'The origin of everything',desc:'13.8 billion years ago, all matter, energy, space, and time emerged from an incredibly hot, dense state. This is the most successful scientific theory ever developed.',questions:['What happened before the Big Bang?','What is cosmic inflation?','What is the Cosmic Microwave Background?','Why is there more matter than antimatter?'],concepts:['Cosmic Inflation','Cosmic Microwave Background','Nucleosynthesis','Hubble\'s Law · Redshift','Planck Epoch · Grand Unification'],thinkers:['Georges Lemaître','Edwin Hubble','George Gamow','Arno Penzias','Alan Guth'],detail:'Georges Lemaître first proposed the "primeval atom" in 1927. CMB discovery in 1965 confirmed it. Guth\'s inflation (1981) solved the horizon problem, flatness problem, and monopole problem — proposing exponential expansion in the universe\'s first 10⁻³⁶ seconds.'},
+    {icon:'⚫',name:'Black Holes',tag:'Where physics breaks down',desc:'Regions of spacetime where gravity is so extreme that nothing, not even light, can escape. Singularities hint at the incompleteness of general relativity.',questions:['What happens inside a black hole?','What is the information paradox?','What is Hawking radiation?','What is the event horizon?'],concepts:['Event Horizon · Schwarzschild Radius','Hawking Radiation','Bekenstein-Hawking Entropy','Information Paradox','Spaghettification · Wormholes'],thinkers:['Karl Schwarzschild','Roger Penrose','Stephen Hawking','Jacob Bekenstein','Kip Thorne'],detail:'Hawking\'s greatest discovery: black holes emit thermal radiation (Hawking radiation) due to quantum effects near the event horizon, and will eventually evaporate. But this creates the information paradox: quantum mechanics requires information to be preserved, but Hawking radiation seems to destroy it.'},
+    {icon:'🌑',name:'Dark Universe',tag:'96% invisible',desc:'96% of the universe is invisible. Dark matter (27%) holds galaxies together but cannot be seen. Dark energy (69%) drives accelerating expansion. Both remain completely unexplained.',questions:['What is dark matter made of?','Why is the universe\'s expansion accelerating?','What is dark energy?','Is dark matter real or a modification of gravity?'],concepts:['Dark Matter · WIMPs · Axions','Dark Energy · Cosmological Constant','Galaxy Rotation Curves','Gravitational Lensing','Large Scale Structure'],thinkers:['Fritz Zwicky','Vera Rubin','Saul Perlmutter','Brian Schmidt','Adam Riess'],detail:'Vera Rubin\'s 1970s galaxy rotation curve observations showed galaxies contain far more mass than visible. In 1998, supernova observations showed the universe\'s expansion is accelerating — requiring a repulsive energy called dark energy. Both remain completely unexplained by any known physics.'},
+    {icon:'⏳',name:'Nature of Time',tag:'Entropy, arrows, and the block universe',desc:'Physics presents deep puzzles about time. The laws are time-symmetric yet we experience time as directional. Some physicists argue the flow of time is an illusion.',questions:['Why does time only flow forward?','Is the flow of time real or an illusion?','What is the block universe?','What was before the Big Bang?'],concepts:['Entropy & The Second Law','Arrow of Time','Block Universe (Eternalism)','Time Dilation (Relativity)','Boltzmann Brain Problem'],thinkers:['Ludwig Boltzmann','Arthur Eddington','Kurt Gödel','Stephen Hawking','Julian Barbour','Carlo Rovelli'],detail:'Boltzmann explained the arrow of time through entropy — the universe began in an improbably low-entropy state. The block universe view: past, present, and future all equally exist; the "flow" of time is psychological. Rovelli argues time itself disappears at the quantum gravity level.'},
+    {icon:'🌌',name:'Multiverse',tag:'Beyond the observable',desc:'Modern physics suggests our universe may be one of many. Inflation predicts an eternal multiverse of bubble universes, each potentially with different physical constants.',questions:['Are there other universes?','What is the Many-Worlds Interpretation?','Is the multiverse testable?','Why are constants fine-tuned for life?'],concepts:['Eternal Inflation','Level I–IV Multiverses (Tegmark)','Many-Worlds Interpretation','Anthropic Principle','Fine-Tuning Problem'],thinkers:['Hugh Everett','Andrei Linde','Max Tegmark','Stephen Hawking','Sean Carroll'],detail:'Tegmark classifies multiverses into four levels. The fine-tuning problem — why physical constants are precisely right for life — is the most compelling argument for either God or multiverse. Neither has been proven.'},
+  ],
+  timeline:[
+    {yr:'~300 BC',nm:'Aristarchus',tx:'First to propose heliocentrism — the Earth orbits the Sun.',q:'"The Earth revolves around the Sun."'},
+    {yr:'1543',nm:'Copernicus',tx:'De Revolutionibus — heliocentric model; Earth removed from center.',q:'"To know that we know what we know."'},
+    {yr:'1687',nm:'Isaac Newton',tx:'Principia Mathematica — universal gravitation; laws of motion; cosmic mechanics.',q:'"I have stood on the shoulders of giants."'},
+    {yr:'1905–15',nm:'Albert Einstein',tx:'Special and General Relativity — E=mc²; spacetime curved by mass.',q:'"Imagination is more important than knowledge."'},
+    {yr:'1927',nm:'Georges Lemaître',tx:'Proposes expanding universe; seeds of the Big Bang theory.',q:'"The evolution of the world may be compared to a display of fireworks."'},
+    {yr:'1929',nm:'Edwin Hubble',tx:'Observes galactic redshift — the universe is expanding. Lemaître confirmed.',q:'"Equipped with his five senses, man explores the universe."'},
+    {yr:'1965',nm:'CMB Discovery',tx:'Penzias & Wilson discover Cosmic Microwave Background — Big Bang confirmed.',q:'"The hiss was the echo of creation."'},
+    {yr:'1974',nm:'Stephen Hawking',tx:'Hawking radiation — black holes evaporate; quantum effects at event horizons.',q:'"Black holes are not as black as they are painted."'},
+    {yr:'1981',nm:'Alan Guth',tx:'Inflationary cosmology — exponential expansion solves horizon & flatness problems.',q:'"The universe is the ultimate free lunch."'},
+    {yr:'1998',nm:'Dark Energy',tx:'Perlmutter, Schmidt, Riess discover accelerating expansion — dark energy exists.',q:'"The universe not only expands, it accelerates."'},
+    {yr:'2015',nm:'Gravitational Waves',tx:'LIGO detects gravitational waves from colliding black holes — Einstein confirmed.',q:'"We have detected gravitational waves. We did it."'},
+    {yr:'2019',nm:'First Black Hole Image',tx:'Event Horizon Telescope images M87* — first direct image of a black hole.',q:'"We have seen what we thought was unseeable."'},
+  ],
+  thinkers:[
+    {n:'Nicolaus Copernicus',l:'1473–1543',o:'Poland',s:'Early Modern Astronomy',d:'Heliocentric model; Earth orbits the Sun; removed humanity from the center.',q:'"To know that we know what we know, and that we do not know what we do not know."'},
+    {n:'Galileo Galilei',l:'1564–1642',o:'Italy',s:'Empirical Astronomy',d:'Telescope observations; moons of Jupiter; confirmed heliocentrism; stood trial.',q:'"Mathematics is the language of the universe."'},
+    {n:'Isaac Newton',l:'1643–1727',o:'England',s:'Classical Physics',d:'Universal gravitation; laws of motion; calculus; Principia Mathematica.',q:'"I have stood on the shoulders of giants."'},
+    {n:'Albert Einstein',l:'1879–1955',o:'Germany/USA',s:'Modern Physics',d:'Special and General Relativity; E=mc²; spacetime curvature; photoelectric effect.',q:'"Imagination is more important than knowledge."'},
+    {n:'Edwin Hubble',l:'1889–1953',o:'USA',s:'Observational Cosmology',d:'Proved galaxies beyond the Milky Way; observed redshift; confirmed expansion.',q:'"Equipped with his five senses, man explores the universe."'},
+    {n:'Georges Lemaître',l:'1894–1966',o:'Belgium',s:'Theoretical Cosmology',d:'Proposed the expanding universe and primeval atom — the Big Bang.',q:'"The evolution of the world may be compared to a display of fireworks."'},
+    {n:'Stephen Hawking',l:'1942–2018',o:'England',s:'Theoretical Physics',d:'Hawking radiation; black hole information paradox; A Brief History of Time.',q:'"However difficult life may seem, there is always something you can do."'},
+    {n:'Carl Sagan',l:'1934–1996',o:'USA',s:'Cosmology',d:'Cosmos; pale blue dot; SETI; made cosmology accessible to millions.',q:'"We are made of star stuff."'},
+    {n:'Alan Guth',l:'1947–',o:'USA',s:'Inflationary Cosmology',d:'Cosmic inflation — the universe is the ultimate free lunch.',q:'"The universe is the ultimate free lunch."'},
+    {n:'Vera Rubin',l:'1928–2016',o:'USA',s:'Observational Cosmology',d:'Galaxy rotation curves; discovered dark matter evidence; pioneering scientist.',q:'"Science progresses best when observations force us to alter our preconceptions."'},
+    {n:'Kip Thorne',l:'1940–',o:'USA',s:'Gravitational Physics',d:'LIGO; gravitational waves; wormholes; black holes; Nobel Prize 2017.',q:'"The universe is governed by laws of physics that we can discover."'},
+    {n:'Max Tegmark',l:'1967–',o:'Sweden/USA',s:'Cosmology & Philosophy',d:'Mathematical Universe Hypothesis; Level I–IV multiverses; Life 3.0.',q:'"Our universe IS mathematics."'},
+  ],
+  books:{
+    'Popular Science':[
+      {l:'b',t:'A Brief History of Time',a:'Hawking · 1988',w:'Black holes, Big Bang, time\'s arrow. Sold 25 million copies. Still the best entry.'},
+      {l:'b',t:'Cosmos',a:'Carl Sagan · 1980',w:'Poetry and science beautifully unified. Changed millions of lives.'},
+      {l:'b',t:'Astrophysics for People in a Hurry',a:'Neil deGrasse Tyson · 2017',w:'Dark matter, dark energy, Big Bang in 200 pages.'},
+      {l:'b',t:'Seven Brief Lessons on Physics',a:'Carlo Rovelli · 2015',w:'General relativity, quantum mechanics, time — in 79 pages of beauty.'},
+      {l:'i',t:'The Order of Time',a:'Carlo Rovelli · 2018',w:'Time is not what you think. One of the most beautiful science books ever written.'},
+    ],
+    'Technical':[
+      {l:'i',t:'The First Three Minutes',a:'Steven Weinberg · 1977',w:'What happened in the first three minutes after the Big Bang. Nobel Laureate\'s account.'},
+      {l:'i',t:'Black Holes and Time Warps',a:'Kip Thorne · 1994',w:'Black holes, wormholes, time travel — by the LIGO pioneer.'},
+      {l:'i',t:'The Inflationary Universe',a:'Alan Guth · 1997',w:'Cosmic inflation by its discoverer.'},
+      {l:'a',t:'Gravitation',a:'Misner, Thorne & Wheeler · 1973',w:'The bible of general relativity. 1279 pages. For serious students.'},
+    ],
+    'Philosophy of Physics':[
+      {l:'i',t:'Our Mathematical Universe',a:'Max Tegmark · 2014',w:'The universe is a mathematical structure. Provocative and comprehensive.'},
+      {l:'i',t:'Something Deeply Hidden',a:'Sean Carroll · 2019',w:'Many-Worlds interpretation argued seriously and clearly.'},
+      {l:'i',t:'Why Does the World Exist?',a:'Jim Holt · 2012',w:'Leibniz\'s question explored through interviews with physicists and philosophers.'},
+    ],
+  },
+  path:[
+    {n:'01',ph:'Phase I — Wonder',ti:'The Cosmic Perspective',de:'Begin with writers who convey the awe of cosmology before the technicalities.',bks:['Cosmos — Sagan','Seven Brief Lessons','Brief History of Time']},
+    {n:'02',ph:'Phase II',ti:'Space, Time & Gravity',de:'Understand Einstein\'s revolution — the real nature of spacetime.',bks:['The Fabric of the Cosmos','Order of Time','Black Holes and Time Warps']},
+    {n:'03',ph:'Phase III',ti:'The Deep Questions',de:'Dark matter, dark energy, inflation, and the multiverse.',bks:['Inflationary Universe','Our Mathematical Universe','The First Three Minutes']},
+    {n:'04',ph:'Phase IV — Philosophy',ti:'Where Physics Meets Metaphysics',de:'The deepest questions blur into philosophy. Books at that frontier.',bks:['Why Does the World Exist?','Something Deeply Hidden','End of Time']},
+  ],
+},
+// ───────────────────────────────────────────────
+{
+  id:'anthropology', name:'Anthropology', emoji:'🗿',
+  eye:'Since 1859 — The Science of Humanity',
+  title:'ANTHRO\nPOLOGY',
+  sub:'The holistic study of human beings across time and space — our biology, culture, language, and society from prehistoric caves to digital cities.',
+  quote:'"We are all Africans." ',
+  cite:'— Spencer Wells',
+  stats:[{n:'300K',l:'Years of Homo sapiens'},{n:'7000+',l:'Human Cultures'},{n:'7000+',l:'Languages'},{n:'4',l:'Core Subfields'},{n:'∞',l:'Human Diversity'}],
+  images:[
+    {url:'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/KNM_ER_1813.jpg/400px-KNM_ER_1813.jpg',cap:'Early Human Skull — Kenya'},
+    {url:'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Stonehenge_total.jpg/800px-Stonehenge_total.jpg',cap:'Stonehenge — Neolithic Ritual Site'},
+    {url:'https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Machu_Picchu_8.jpg/800px-Machu_Picchu_8.jpg',cap:'Machu Picchu — Inca Civilization'},
+    {url:'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Camponotus_flavomarginatus_ant.jpg/400px-Camponotus_flavomarginatus_ant.jpg',cap:'Primate Studies — Social Behavior'},
+    {url:'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Lascaux_painting.jpg/400px-Lascaux_painting.jpg',cap:'Lascaux Cave Paintings — 17,000 BC'},
+  ],
+  schools:[
+    {tab:'Physical/Biological',cards:[
+      {era:'1859–present',icon:'🦴',name:'Physical Anthropology',region:'Global',desc:'Studies human evolution, primatology, and biological variation. How did we evolve? What makes us biologically human? How do we relate to other primates?',tags:['Darwin','Leakey','Dart','Johanson'],concepts:'Human Evolution · Primatology · Osteology · Paleoanthropology · DNA Analysis'},
+    ]},
+    {tab:'Cultural & Social',cards:[
+      {era:'1870–present',icon:'🎭',name:'Cultural Anthropology',region:'USA primarily',desc:'Studies human cultures, beliefs, practices, and social organization through long-term fieldwork (ethnography). Compares cultures to reveal universal and particular patterns.',tags:['Boas','Mead','Benedict','Geertz'],concepts:'Ethnography · Cultural Relativism · Participant Observation · Thick Description'},
+      {era:'1922–present',icon:'🤝',name:'Social Anthropology',region:'Britain primarily',desc:'Focuses on social structures, kinship, political organization, and economic systems. How do societies organize themselves and maintain order?',tags:['Malinowski','Radcliffe-Brown','Evans-Pritchard','Lévi-Strauss'],concepts:'Functionalism · Structuralism · Kinship · Ritual · Social Structure'},
+    ]},
+    {tab:'Linguistic & Archaeological',cards:[
+      {era:'1860–present',icon:'🗣️',name:'Linguistic Anthropology',region:'Global',desc:'Studies language in its social and cultural context — how language shapes thought, culture, and social relations; language acquisition, death, and evolution.',tags:['Sapir','Whorf','Chomsky','Labov'],concepts:'Sapir-Whorf Hypothesis · Language Relativity · Sociolinguistics · Language Evolution'},
+      {era:'1840–present',icon:'⛏️',name:'Archaeology',region:'Global',desc:'Recovers and interprets the material remains of past human societies — from stone tools to cities. The only way to study 99% of human history.',tags:['Schliemann','Carter','Childe','Renfrew'],concepts:'Stratigraphy · Material Culture · Radiocarbon Dating · Cultural Diffusion · Settlement Patterns'},
+    ]},
+  ],
+  branches:[
+    {icon:'🦴',name:'Physical Anthropology',tag:'Human evolution and biology',desc:'Studies human evolution from earliest ancestors, primatology, human biological variation, and the biological basis of human behavior.',questions:['How did Homo sapiens evolve?','What is our relationship to other primates?','Why do humans vary biologically?','When did language evolve?'],concepts:['Fossil Record · Paleoanthropology','Primatology · Comparative Anatomy','Population Genetics · Genomics','Bipedalism · Brain Evolution','Out of Africa Theory'],thinkers:['Charles Darwin','Louis & Mary Leakey','Donald Johanson','Jane Goodall','Spencer Wells'],detail:'The fossil record traces human evolution from Australopithecus (~4 million years ago) through Homo habilis, Homo erectus, to anatomically modern Homo sapiens (~300,000 years ago). DNA evidence confirms all living humans descended from a single African population.'},
+    {icon:'🎭',name:'Cultural Anthropology',tag:'The diversity of human culture',desc:'Studies cultures through immersive fieldwork. Ethnography — living with a community to understand their worldview from within — is the central method.',questions:['How do cultures shape thought and behavior?','What is cultural relativism?','Are there human universals?','How do cultures change?'],concepts:['Ethnography · Participant Observation','Cultural Relativism','Thick Description (Geertz)','Rites of Passage','Myth · Symbol · Ritual'],thinkers:['Franz Boas','Margaret Mead','Ruth Benedict','Clifford Geertz','Claude Lévi-Strauss'],detail:'Franz Boas established cultural relativism — cultures must be understood on their own terms, not ranked by Western standards. Malinowski\'s Argonauts of the Western Pacific set the standard for ethnographic fieldwork. Geertz\'s "thick description" showed culture as a system of meanings to be interpreted.'},
+    {icon:'⛏️',name:'Archaeology',tag:'The material past',desc:'Recovers and interprets material remains of past human societies — the only window into 99% of human history that predates writing.',questions:['How did early humans live?','How did civilization emerge?','How do we date the past?','What caused the collapse of ancient societies?'],concepts:['Stratigraphy · Radiocarbon Dating','Material Culture · Artifact Analysis','Settlement Patterns','Social Complexity','Diffusion vs Independent Invention'],thinkers:['V. Gordon Childe','Heinrich Schliemann','Howard Carter','Colin Renfrew','Ian Tattersall'],detail:'Childe coined "Neolithic Revolution" (c. 10,000 BC) for the shift to agriculture that made civilization possible. Modern archaeology uses satellite imaging, DNA analysis, and isotopic studies to reconstruct past lives. The question of why civilization emerged independently in multiple locations (Egypt, Mesopotamia, China, Mesoamerica) remains debated.'},
+    {icon:'🗣️',name:'Linguistic Anthropology',tag:'Language and culture',desc:'Studies how language shapes and is shaped by culture, society, and thought. Language is both a human universal and the most powerful marker of cultural identity.',questions:['Does language shape thought?','How do languages evolve and die?','How did language evolve in humans?','What do shared language features reveal about culture?'],concepts:['Sapir-Whorf Hypothesis','Language Relativity · Linguistic Determinism','Sociolinguistics · Code-switching','Language Death · Revitalization','Universal Grammar (Chomsky)'],thinkers:['Edward Sapir','Benjamin Lee Whorf','Noam Chomsky','William Labov','Dell Hymes'],detail:'The Sapir-Whorf hypothesis: the language you speak shapes how you think and perceive the world. Hopi time structure differs radically from Indo-European languages. Chomsky\'s Universal Grammar proposes an innate language acquisition device. Today 7000+ languages exist; half will be extinct by 2100.'},
+  ],
+  timeline:[
+    {yr:'2.5 Million BC',nm:'First Stone Tools',tx:'Oldowan tools in East Africa — earliest evidence of human technology.',q:'"Technology begins where hands meet stone."'},
+    {yr:'300,000 BC',nm:'Homo Sapiens Emerges',tx:'Anatomically modern humans appear in Africa. All living humans are their descendants.',q:'"We are all Africans."'},
+    {yr:'70,000 BC',nm:'The Cognitive Revolution',tx:'Explosion of symbolic thought — art, music, complex language. Yuval Harari calls it the "cognitive revolution."',q:'"Sapiens\' greatest weapon is cooperative fiction."'},
+    {yr:'12,000 BC',nm:'Neolithic Revolution',tx:'Agriculture begins independently in multiple world regions. Civilizations become possible.',q:'"Agriculture allowed humans to cooperate at scale."'},
+    {yr:'3200 BC',nm:'Writing Invented',tx:'Cuneiform in Sumer; hieroglyphics in Egypt. History begins; prehistory ends.',q:'"Writing is the most powerful technology ever invented."'},
+    {yr:'1859',nm:'Darwin — Human Evolution',tx:'On the Origin of Species placed humans within evolutionary history. Anthropology\'s scientific foundation.',q:'"There is grandeur in this view of life."'},
+    {yr:'1871',nm:'Tylor Defines Culture',tx:'Edward Tylor\'s Primitive Culture gave the first scientific definition of culture.',q:'"Culture is that complex whole acquired by man as a member of society."'},
+    {yr:'1922',nm:'Malinowski\'s Fieldwork',tx:'Argonauts of the Western Pacific — established participant observation as the gold standard of ethnography.',q:'"The goal of ethnography is to grasp the native\'s point of view."'},
+    {yr:'1953',nm:'DNA Double Helix',tx:'Watson and Crick — the key to tracing human migration and ancestry.',q:'"We found the secret of life."'},
+  ],
+  thinkers:[
+    {n:'Franz Boas',l:'1858–1942',o:'Germany/USA',s:'Cultural Anthropology',d:'Father of American anthropology; established cultural relativism; "four-field" approach.',q:'"The behavior of an individual is determined by the traditions in which he has grown up."'},
+    {n:'Margaret Mead',l:'1901–1978',o:'USA',s:'Cultural Anthropology',d:'Coming of Age in Samoa; gender and culture; most famous anthropologist of the 20th century.',q:'"Never doubt that a small group of thoughtful committed people can change the world."'},
+    {n:'Claude Lévi-Strauss',l:'1908–2009',o:'France',s:'Structural Anthropology',d:'Structural analysis of myth; binary oppositions; the raw and the cooked.',q:'"The scientific mind does not so much provide the right answers as ask the right questions."'},
+    {n:'Bronisław Malinowski',l:'1884–1942',o:'Poland/UK',s:'Social Anthropology',d:'Established participant observation; Trobriand Islands fieldwork; functionalism.',q:'"The goal of ethnography is to grasp the native\'s point of view."'},
+    {n:'Jane Goodall',l:'1934–',o:'England',s:'Primatology',d:'52-year Gombe chimpanzee study; tool use in chimps; conservation advocacy.',q:'"You cannot get through a single day without having an impact on the world around you."'},
+    {n:'Clifford Geertz',l:'1926–2006',o:'USA',s:'Interpretive Anthropology',d:'"Thick description"; culture as text; the interpretation of cultures.',q:'"Man is an animal suspended in webs of significance he himself has spun."'},
+    {n:'Louis Leakey',l:'1903–1972',o:'Kenya/UK',s:'Paleoanthropology',d:'Olduvai Gorge discoveries; early human fossils; sent Goodall, Fossey, Galdikas into field.',q:'"We did not come from apes. We ARE apes."'},
+    {n:'Ruth Benedict',l:'1887–1948',o:'USA',s:'Cultural Anthropology',d:'Patterns of Culture; cultures as personalities; Japanese culture in The Chrysanthemum and the Sword.',q:'"The purpose of anthropology is to make the world safe for human differences."'},
+  ],
+  books:{
+    'Start Here':[
+      {l:'b',t:'Sapiens: A Brief History of Humankind',a:'Yuval Noah Harari · 2011',w:'Most accessible entry. 70,000 years of human history through an anthropological lens.'},
+      {l:'b',t:'The Story of the Human Body',a:'Daniel Lieberman · 2013',w:'Human evolution and the mismatch between ancient bodies and modern lives.'},
+      {l:'b',t:'Coming of Age in Samoa',a:'Margaret Mead · 1928',w:'The most famous anthropological study ever. Controversial but essential.'},
+    ],
+    'Core Works':[
+      {l:'i',t:'Patterns of Culture',a:'Ruth Benedict · 1934',w:'Cultures as personalities; the most readable classic anthropology.'},
+      {l:'i',t:'The Interpretation of Cultures',a:'Clifford Geertz · 1973',w:'Thick description; the Balinese cockfight; culture as meaning.'},
+      {l:'i',t:'Argonauts of the Western Pacific',a:'Malinowski · 1922',w:'The gold standard of ethnographic fieldwork.'},
+      {l:'i',t:'Tristes Tropiques',a:'Lévi-Strauss · 1955',w:'Autobiographical and philosophical reflections. Best introduction to Lévi-Strauss.'},
+    ],
+    'Advanced':[
+      {l:'a',t:'The Savage Mind',a:'Lévi-Strauss · 1962',w:'Structural analysis of primitive thought. The "bricoleur" concept.'},
+      {l:'a',t:'Writing Culture',a:'Clifford et al. · 1986',w:'Critique of ethnographic authority. The postmodern turn in anthropology.'},
+    ],
+  },
+  path:[
+    {n:'01',ph:'Phase I',ti:'The Big Picture',de:'Start with accessible surveys of humanity\'s story.',bks:['Sapiens','The Story of the Human Body','Guns Germs and Steel']},
+    {n:'02',ph:'Phase II',ti:'Classic Ethnography',de:'The foundational fieldwork that defined the discipline.',bks:['Coming of Age in Samoa','Patterns of Culture','Argonauts of the Western Pacific']},
+    {n:'03',ph:'Phase III',ti:'Theory & Method',de:'The conceptual frameworks that organize anthropological thinking.',bks:['The Interpretation of Cultures','Tristes Tropiques','Structural Anthropology']},
+    {n:'04',ph:'Phase IV',ti:'Advanced Debates',de:'Contemporary controversies and the frontier of the discipline.',bks:['Writing Culture','The Postmodern Condition','Debt — David Graeber']},
+  ],
+},
+// ───────────────────────────────────────────────
+{
+  id:'history', name:'History', emoji:'📜',
+  eye:'The Study of the Human Past',
+  title:'HISTORIA\nTEMPORIS',
+  sub:'The systematic study of the human past — understanding how we got here, why civilizations rise and fall, and what the past can teach the present.',
+  quote:'"Those who cannot remember the past are condemned to repeat it."',
+  cite:'— George Santayana',
+  stats:[{n:'5000+',l:'Years of Written History'},{n:'100+',l:'Major Civilizations'},{n:'7B',l:'Lives Shaped by History'},{n:'8',l:'Major Schools'},{n:'∞',l:'Stories to Tell'}],
+  images:[
+    {url:'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Colosseum_in_Rome%2C_Italy_-_April_2007.jpg/800px-Colosseum_in_Rome%2C_Italy_-_April_2007.jpg',cap:'The Colosseum — Rome, 70–80 AD'},
+    {url:'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Ancient_Egypt_painting.jpg/400px-Ancient_Egypt_painting.jpg',cap:'Ancient Egyptian Wall Painting'},
+    {url:'https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Great_Wall_of_China_-_by_Hao_Wei.jpg/800px-Great_Wall_of_China_-_by_Hao_Wei.jpg',cap:'Great Wall of China'},
+    {url:'https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Acropolis_Athens.jpg/800px-Acropolis_Athens.jpg',cap:'The Acropolis — Athens, Greece'},
+    {url:'https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/White_shark.jpg/400px-White_shark.jpg',cap:'Historical Primary Sources'},
+  ],
+  schools:[
+    {tab:'Ancient History',cards:[
+      {era:'3200 BC–500 AD',icon:'🏺',name:'Ancient Civilizations',region:'Mesopotamia, Egypt, Greece, Rome, India, China',desc:'The first written civilizations — Sumer, Egypt, Indus Valley, Shang China, Greece, Rome. The foundation of all subsequent history.',tags:['Herodotus','Thucydides','Livy','Sima Qian'],concepts:'Civilization · City-States · Empires · Trade Routes · Writing Systems · Religions'},
+    ]},
+    {tab:'Medieval & Early Modern',cards:[
+      {era:'500–1500 AD',icon:'⚔️',name:'Medieval History',region:'Europe, Islamic World, Asia',desc:'The Middle Ages: fall of Rome, Islamic Golden Age, Crusades, feudalism, Black Death, rise of nation-states.',tags:['Bede','Ibn Khaldun','Froissart'],concepts:'Feudalism · Christianity · Islam · Crusades · Black Death · Magna Carta · Mongol Empire'},
+      {era:'1450–1800',icon:'🌍',name:'Early Modern Period',region:'Europe, Americas, Asia',desc:'Renaissance, Reformation, Scientific Revolution, European expansion, and the birth of the modern world.',tags:['Machiavelli','Guicciardini','Voltaire'],concepts:'Renaissance · Reformation · Colonialism · Scientific Revolution · Enlightenment · Atlantic Trade'},
+    ]},
+    {tab:'Modern History',cards:[
+      {era:'1789–1945',icon:'🔥',name:'Age of Revolutions & World Wars',region:'Global',desc:'French Revolution, industrialization, nationalism, imperialism, World War I, the Russian Revolution, and the catastrophe of World War II.',tags:['Michelet','Ranke','Toynbee'],concepts:'Revolution · Industrialization · Nationalism · Imperialism · Total War · Genocide · Communism · Fascism'},
+      {era:'1945–present',icon:'🌐',name:'Contemporary History',region:'Global',desc:'Cold War, decolonization, globalization, digital revolution, and the contested present — history that is still unfolding.',tags:['Eric Hobsbawm','Howard Zinn','Niall Ferguson'],concepts:'Cold War · Decolonization · Globalization · Digital Age · Climate Change · Terrorism'},
+    ]},
+  ],
+  branches:[
+    {icon:'📚',name:'Political History',tag:'Power, states, and governance',desc:'The oldest form of history — the story of rulers, states, wars, diplomacy, and political change. How power is gained, exercised, and lost.',questions:['Why do empires fall?','How do revolutions happen?','What causes wars?','How do democracies emerge?'],concepts:['State Formation','Imperialism · Colonialism','Revolutions','Diplomacy · Balance of Power','Nationalism · Totalitarianism'],thinkers:['Thucydides','Machiavelli','Leopold von Ranke','Eric Hobsbawm','Timothy Snyder'],detail:'Thucydides\' History of the Peloponnesian War established political history\'s core method: eyewitness testimony and causal analysis. Ranke\'s 19th-century "scientific history" sought to describe the past "as it actually was" from primary sources. Modern political history debates structure vs. agency — do great individuals make history or do impersonal forces?'},
+    {icon:'💰',name:'Economic History',tag:'Production, trade, and inequality',desc:'How have economies been organized across history? How did capitalism emerge? What drives economic growth, crisis, and inequality?',questions:['How did capitalism emerge?','Why did the Industrial Revolution happen in Britain?','What causes economic crises?','How has inequality changed over time?'],concepts:['Mercantilism · Capitalism','Industrial Revolution','Modes of Production','Trade Routes','Economic Cycles · Inequality'],thinkers:['Adam Smith','Karl Marx','Max Weber','Fernand Braudel','Robert Allen'],detail:'Braudel\'s Annales school shifted history from political events to long-term economic and environmental structures. The "why Britain?" question for the Industrial Revolution remains debated. Piketty\'s Capital in the 21st Century used historical data to show capital accumulation tends to increase inequality.'},
+    {icon:'🌍',name:'World / Global History',tag:'Connected civilizations',desc:'Moves beyond European-centered narrative to examine global connections, trade networks, and the interactions between civilizations across millennia.',questions:['How connected was the ancient world?','What drove European dominance?','How did the Silk Road shape civilization?','What is the Columbian Exchange?'],concepts:['World Systems Theory','Silk Road · Trade Networks','Columbian Exchange','Colonialism · Imperialism','Globalization'],thinkers:['Ibn Khaldun','William McNeill','Jared Diamond','Janet Abu-Lughod','Yuval Noah Harari'],detail:'Jared Diamond\'s Guns, Germs, and Steel argued European dominance resulted from geographical advantages, not racial superiority. The Columbian Exchange (1492+) transformed both hemispheres — introducing potatoes, maize, and syphilis. The Silk Road connected Rome to China before Columbus.'},
+    {icon:'👥',name:'Social History',tag:'Lives of ordinary people',desc:'Shifted focus from kings to commoners — the history of everyday life, women, workers, marginalized groups, childhood, family, and collective mentalities.',questions:['How did ordinary people live?','What was childhood like before modernity?','How have family structures changed?','What did workers think and feel?'],concepts:['History from Below','Mentalités (Annales School)','Women\'s History','Labor History','History of Childhood'],thinkers:['E.P. Thompson','Philippe Ariès','Natalie Zemon Davis','Carlo Ginzburg','Joan Scott'],detail:'E.P. Thompson\'s The Making of the English Working Class (1963) showed workers were not passive objects of economic forces but active creators of their own culture and consciousness. Ariès\' controversial Centuries of Childhood argued childhood as a distinct life phase was invented in modernity.'},
+  ],
+  timeline:[
+    {yr:'3200 BC',nm:'Writing Invented',tx:'Cuneiform in Sumer; hieroglyphics in Egypt. History begins.',q:'"Writing is the most powerful technology ever invented."'},
+    {yr:'508 BC',nm:'Athenian Democracy',tx:'Cleisthenes establishes democracy in Athens — the world\'s first.',q:'"The rights of citizens are the foundation of civilization."'},
+    {yr:'221 BC',nm:'Qin Unifies China',tx:'First Qin Emperor unifies China — birth of the Chinese state.',q:'"The greatest empire is built by the greatest discipline."'},
+    {yr:'476 AD',nm:'Fall of Western Rome',tx:'The conventional end of the ancient world and beginning of the Middle Ages.',q:'"All empires fall eventually."'},
+    {yr:'632 AD',nm:'Rise of Islam',tx:'The Islamic world emerges, spreading from Arabia to Spain and Central Asia.',q:'"Read. In the name of your Lord who created." — First Quranic revelation'},
+    {yr:'1215',nm:'Magna Carta',tx:'English barons force King John to limit royal power — seed of constitutional government.',q:'"No free man shall be imprisoned except by the law of the land."'},
+    {yr:'1492',nm:'Columbian Exchange',tx:'Columbus reaches Americas — greatest biological, cultural, and demographic exchange in history.',q:'"The world will never be the same again."'},
+    {yr:'1789',nm:'French Revolution',tx:'Liberty, Equality, Fraternity — the modern political world is born in blood.',q:'"The revolution devours its own children."'},
+    {yr:'1917',nm:'Russian Revolution',tx:'Bolshevik Revolution — the 20th century\'s defining political experiment begins.',q:'"History will absolve me." — Castro'},
+    {yr:'1945',nm:'World War II Ends',tx:'The deadliest conflict in history ends. The UN, Cold War, and decolonization begin.',q:'"Never again."'},
+    {yr:'1989',nm:'Fall of the Berlin Wall',tx:'End of the Cold War; collapse of Soviet communism; Fukuyama\'s "end of history."',q:'"We are the people!"'},
+  ],
+  thinkers:[
+    {n:'Herodotus',l:'484–425 BC',o:'Halicarnassus',s:'Ancient Historiography',d:'"Father of History"; Persian Wars; cultural comparison; narrative style.',q:'"History is made by storytellers."'},
+    {n:'Thucydides',l:'460–400 BC',o:'Athens',s:'Ancient Historiography',d:'Peloponnesian War; political analysis; "the strong do what they can."',q:'"The secret to happiness is freedom, and the secret to freedom is courage."'},
+    {n:'Ibn Khaldun',l:'1332–1406',o:'Tunis',s:'Islamic Historiography',d:'Father of sociology; Muqaddimah; theory of historical cycles and asabiyyah (social cohesion).',q:'"History is the record of human civilization."'},
+    {n:'Leopold von Ranke',l:'1795–1886',o:'Germany',s:'Scientific History',d:'Father of modern historical method; primary sources; history "as it actually was."',q:'"I want only to show what actually happened."'},
+    {n:'Karl Marx',l:'1818–1883',o:'Germany',s:'Historical Materialism',d:'Material forces drive history; class struggle; capitalism as a historical stage.',q:'"The history of all hitherto existing society is the history of class struggles."'},
+    {n:'Fernand Braudel',l:'1902–1985',o:'France',s:'Annales School',d:'Long-term structures (longue durée); Mediterranean world; economic history.',q:'"The longue durée is the dominant historical reality."'},
+    {n:'Eric Hobsbawm',l:'1917–2012',o:'UK',s:'Marxist Historiography',d:'"Age of" tetralogy; short 20th century; invented traditions.',q:'"The destruction of the past is one of the most characteristic phenomena of the 20th century."'},
+    {n:'E.P. Thompson',l:'1924–1993',o:'UK',s:'Social History',d:'Making of the English Working Class; history from below; moral economy.',q:'"Class is not a thing; it is a relationship."'},
+  ],
+  books:{
+    'Start Here':[
+      {l:'b',t:'Sapiens',a:'Yuval Noah Harari · 2011',w:'70,000 years in one readable book. Best introduction to deep history.'},
+      {l:'b',t:'Guns, Germs, and Steel',a:'Jared Diamond · 1997',w:'Why did some civilizations dominate? Environmental determinism at its best.'},
+      {l:'b',t:'The Lessons of History',a:'Will & Ariel Durant · 1968',w:'Distilled wisdom from 11 volumes of The Story of Civilization. Essential.'},
+    ],
+    'Ancient & Medieval':[
+      {l:'e',t:'The History of the Peloponnesian War',a:'Thucydides · 431 BC',w:'The founding text of political history. Power, pride, and catastrophe.'},
+      {l:'e',t:'The Muqaddimah',a:'Ibn Khaldun · 1377',w:'First theory of history and society. Cycles of civilization. Astonishing.'},
+      {l:'i',t:'The Fall of the Roman Empire',a:'Peter Heather · 2006',w:'Best modern account of Rome\'s fall. Detailed but gripping.'},
+    ],
+    'Modern':[
+      {l:'i',t:'The Age of Revolution',a:'Eric Hobsbawm · 1962',w:'1789–1848. French Revolution and Industrial Revolution change everything.'},
+      {l:'i',t:'The Making of the English Working Class',a:'E.P. Thompson · 1963',w:'History from below. Workers as active agents, not passive objects.'},
+      {l:'i',t:'Bloodlands',a:'Timothy Snyder · 2010',w:'Eastern Europe between Hitler and Stalin. Most important recent history book.'},
+    ],
+    'Advanced':[
+      {l:'a',t:'The Mediterranean and the Mediterranean World',a:'Fernand Braudel · 1949',w:'Monument of historical scholarship. The longue durée in full.'},
+      {l:'a',t:'Capital in the Twenty-First Century',a:'Thomas Piketty · 2013',w:'Historical data on inequality since 1700. Transformed economic debate.'},
+    ],
+  },
+  path:[
+    {n:'01',ph:'Phase I',ti:'The Big Story',de:'Start with grand narratives that cover millennia accessibly.',bks:['Sapiens','Guns Germs and Steel','Lessons of History']},
+    {n:'02',ph:'Phase II',ti:'Ancient & Medieval',de:'The foundational texts and key civilizations.',bks:['Herodotus — Histories','Muqaddimah','Fall of Rome — Heather']},
+    {n:'03',ph:'Phase III',ti:'Modern & Contemporary',de:'The revolutions, wars, and ideologies that made the present.',bks:['Age of Revolution','Making of the English Working Class','Bloodlands']},
+    {n:'04',ph:'Phase IV',ti:'Method & Theory',de:'How historians actually work and debate.',bks:['What is History? — Carr','The Past is a Foreign Country','Mediterranean — Braudel']},
+  ],
+},
+// ───────────────────────────────────────────────
+{
+  id:'geography', name:'Geography', emoji:'🌍',
+  eye:'The Science of Place and Space',
+  title:'GEO\nGRAPHY',
+  sub:'The study of Earth\'s landscapes, environments, places, and the relationships between people and their environment — spatial thinking as a way of understanding the world.',
+  quote:'"Geography is destiny."',
+  cite:'— Napoleon Bonaparte',
+  stats:[{n:'7',l:'Continents'},{n:'195',l:'Countries'},{n:'8B',l:'People on Earth'},{n:'2',l:'Core Branches'},{n:'∞',l:'Spatial Questions'}],
+  images:[
+    {url:'https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/The_Earth_seen_from_Apollo_17.jpg/400px-The_Earth_seen_from_Apollo_17.jpg',cap:'Earth from Apollo 17 — "The Blue Marble"'},
+    {url:'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Stonehenge_total.jpg/800px-Stonehenge_total.jpg',cap:'Cultural Landscape — Stonehenge'},
+    {url:'https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Sansearif.svg/400px-Sansearif.svg.png',cap:'World Map — Spatial Relations'},
+    {url:'https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Machu_Picchu_8.jpg/800px-Machu_Picchu_8.jpg',cap:'Human Geography — Settlement Patterns'},
+  ],
+  schools:[
+    {tab:'Physical Geography',cards:[
+      {era:'Ancient–present',icon:'🏔️',name:'Physical Geography',region:'Global',desc:'Studies Earth\'s natural systems: climate, landforms, soils, vegetation, and water. The foundation for understanding environmental change.',tags:['Alexander von Humboldt','William Morris Davis','Wladimir Köppen'],concepts:'Geomorphology · Climatology · Hydrology · Biogeography · Soil Science'},
+    ]},
+    {tab:'Human Geography',cards:[
+      {era:'1890–present',icon:'🏙️',name:'Human Geography',region:'Global',desc:'Studies the spatial organization of human activity — cities, migration, culture, economy, politics, and how people shape and are shaped by place.',tags:['Paul Vidal de la Blache','Carl Sauer','David Harvey','Doreen Massey'],concepts:'Cultural Landscape · Urban Geography · Migration · Political Geography · Economic Geography'},
+      {era:'1960–present',icon:'⚡',name:'Critical Geography',region:'Global',desc:'Applies critical theory to space — how power shapes geography, who gets to live where and why, and spatial justice.',tags:['Henri Lefebvre','David Harvey','bell hooks','Doreen Massey'],concepts:'Space & Power · Uneven Development · Gentrification · Spatial Justice · Postcolonial Geography'},
+    ]},
+  ],
+  branches:[
+    {icon:'🏔️',name:'Physical Geography',tag:'Earth\'s natural systems',desc:'Studies the natural environment — climate systems, landform processes, river systems, soils, and vegetation patterns that shape where and how humans can live.',questions:['How do mountains form?','What drives climate?','How do river systems work?','Why do biomes differ?'],concepts:['Plate Tectonics','Climate Systems · Biomes','Geomorphology (landforms)','Hydrology · Water Cycle','Soil Formation'],thinkers:['Alexander von Humboldt','James Hutton','Charles Lyell','Wladimir Köppen'],detail:'Humboldt\'s holistic approach — studying climate, plants, animals, and human societies together — founded modern physical geography. Plate tectonics (confirmed 1960s) unified geology, explaining earthquakes, volcanoes, and mountain building. Climate geography increasingly focuses on human-induced climate change.'},
+    {icon:'🏙️',name:'Human Geography',tag:'People and place',desc:'Studies how human societies organize themselves spatially — cities, migration, cultural landscapes, economic networks, and political territories.',questions:['Why do cities form where they do?','What drives migration?','How does place shape identity?','Why is development uneven?'],concepts:['Central Place Theory','Core-Periphery Model','Cultural Landscape','Urban Morphology','Migration Patterns · Diaspora'],thinkers:['Paul Vidal de la Blache','Carl Sauer','Walter Christaller','David Harvey','Doreen Massey'],detail:'Carl Sauer\'s concept of "cultural landscape" — the human imprint on the natural environment — became central to human geography. Harvey\'s Marxist geography showed how capitalism produces uneven spatial development. Massey argued space is always social — shaped by power relations.'},
+    {icon:'🌡️',name:'Environmental Geography',tag:'Human-environment interaction',desc:'Studies the relationship between human societies and the natural environment — from resource use to environmental degradation to sustainability.',questions:['How do humans change the environment?','What is the Anthropocene?','How can we live sustainably?','What drives deforestation?'],concepts:['Anthropocene','Political Ecology','Sustainability','Environmental Justice','Land Use Change · Deforestation'],thinkers:['George Perkins Marsh','Rachel Carson','Paul Ehrlich','Jared Diamond','Mike Davis'],detail:'George Perkins Marsh\'s Man and Nature (1864) first argued systematically that humans are transforming the natural environment. Rachel Carson\'s Silent Spring (1962) launched the modern environmental movement. Today environmental geography focuses on climate change, biodiversity loss, and sustainable development.'},
+    {icon:'🗺️',name:'Geopolitics',tag:'Space, power, and states',desc:'Studies how geography shapes political power — why states compete for certain territories, how physical geography influences military strategy and trade.',questions:['How does geography determine power?','Why do states fight over certain territories?','What is the heartland theory?','How does geography shape foreign policy?'],concepts:['Heartland Theory (Mackinder)','Rimland Theory (Spykman)','Geostrategy','Natural Resources & Conflict','Border Studies'],thinkers:['Halford Mackinder','Alfred Mahan','Friedrich Ratzel','Henry Kissinger','Robert Kaplan'],detail:'Mackinder\'s Heartland Theory (1904): whoever controls the Eurasian heartland controls the world. Mahan argued sea power determined great-power status. Today geopolitics analyzes resource conflicts (oil, water, rare earth minerals), Arctic territorial claims, and China\'s Belt and Road Initiative.'},
+  ],
+  timeline:[
+    {yr:'~240 BC',nm:'Eratosthenes',tx:'Calculated Earth\'s circumference with remarkable accuracy. Invented the word "geography."',q:'"The Earth is a sphere."'},
+    {yr:'1492',nm:'Columbus',tx:'European encounter with the Americas — geography of the world suddenly doubled.',q:'"The world is not round — it is a pear shape." — Columbus'},
+    {yr:'1519',nm:'Magellan\'s Circumnavigation',tx:'First voyage around the world proved Earth\'s true shape and size.',q:'"The church says the earth is flat, but I have seen its shadow on the moon."'},
+    {yr:'1804',nm:'Humboldt\'s Cosmos',tx:'Alexander von Humboldt synthesized physical, biological, and human geography.',q:'"In nature, everything is connected."'},
+    {yr:'1859',nm:'Darwin — Biogeography',tx:'On the Origin of Species explained why different species live in different places.',q:'"It is not the strongest who survive, but the most adaptable."'},
+    {yr:'1904',nm:'Mackinder\'s Heartland',tx:'"The Geographical Pivot of History" — geopolitics born as a discipline.',q:'"Who rules the heartland commands the world."'},
+    {yr:'1960s',nm:'Plate Tectonics Confirmed',tx:'Continental drift accepted — unified physical geography. Earth\'s crust is in motion.',q:'"The continents are moving."'},
+    {yr:'1972',nm:'Blue Marble Photograph',tx:'Apollo 17 photographs Earth — global environmental consciousness transformed.',q:'"We came all this way to explore the Moon, and the most important thing is that we discovered the Earth."'},
+  ],
+  thinkers:[
+    {n:'Alexander von Humboldt',l:'1769–1859',o:'Germany',s:'Physical Geography',d:'Father of modern geography; Cosmos; holistic approach to nature; greatest naturalist.',q:'"In nature, everything is connected."'},
+    {n:'Carl Sauer',l:'1889–1975',o:'USA',s:'Cultural Geography',d:'"Cultural landscape"; the morphology of landscape; cultural ecology.',q:'"Geography is the study of places made by humans."'},
+    {n:'Halford Mackinder',l:'1861–1947',o:'UK',s:'Geopolitics',d:'Heartland Theory; the geographical pivot of history; political geography.',q:'"Who rules the heartland commands the world."'},
+    {n:'David Harvey',l:'1935–',o:'UK/USA',s:'Critical Geography',d:'Marxist geography; uneven development; The Condition of Postmodernity.',q:'"Capital is not a thing but a process."'},
+    {n:'Doreen Massey',l:'1944–2016',o:'UK',s:'Human Geography',d:'Space as social; power geometry; For Space.',q:'"Space is always in the process of being made."'},
+    {n:'Jared Diamond',l:'1937–',o:'USA',s:'Environmental Geography',d:'Guns, Germs, and Steel; Collapse; geographic determinism of civilization.',q:'"Geography gave some people a head start."'},
+  ],
+  books:{
+    'Start Here':[
+      {l:'b',t:'Prisoners of Geography',a:'Tim Marshall · 2015',w:'How geography shapes politics and power. 10 maps that tell the world. Perfect starter.'},
+      {l:'b',t:'Guns, Germs, and Steel',a:'Jared Diamond · 1997',w:'Why geography determined which civilizations dominated. Essential.'},
+      {l:'b',t:'The World: A Brief Introduction',a:'Richard Haass · 2020',w:'Geopolitics and geography of the contemporary world.'},
+    ],
+    'Core Works':[
+      {l:'i',t:'The Condition of Postmodernity',a:'David Harvey · 1989',w:'Space, time, and capitalism. Marxist geography at its most readable.'},
+      {l:'i',t:'Cosmos',a:'Alexander von Humboldt · 1845',w:'The holistic vision that founded modern geography. Beautiful prose.'},
+      {l:'i',t:'Collapse',a:'Jared Diamond · 2005',w:'Why civilizations collapse — environment and geography.'},
+    ],
+    'Advanced':[
+      {l:'a',t:'Social Justice and the City',a:'David Harvey · 1973',w:'Foundation of critical human geography.'},
+      {l:'a',t:'For Space',a:'Doreen Massey · 2005',w:'Rethinking space as relational and political. Essential reading.'},
+    ],
+  },
+  path:[
+    {n:'01',ph:'Phase I',ti:'The World Picture',de:'Start with accessible books on how geography shapes human destiny.',bks:['Prisoners of Geography','Guns Germs and Steel','Sapiens']},
+    {n:'02',ph:'Phase II',ti:'Physical & Human',de:'The two great branches of geographical understanding.',bks:['Cosmos — Humboldt','The Making of the English Landscape','Collapse']},
+    {n:'03',ph:'Phase III',ti:'Critical & Geopolitical',de:'Power, space, and the politics of place.',bks:['Condition of Postmodernity','For Space','Social Justice and the City']},
+  ],
+},
+{
+  id:'polsci', name:'Political Science', emoji:'🏛️',
+  eye:'The Science of Power and Governance',
+  title:'POLITICAL\nSCIENCE',
+  sub:'The systematic study of politics, power, government, and the state — how societies organize collective life, make binding decisions, and manage conflict.',
+  quote:'"The secret of change is to focus all your energy not on fighting the old, but on building the new."',
+  cite:'— Socrates',
+  stats:[{n:'195',l:'Countries'},{n:'~90',l:'Democracies'},{n:'3',l:'Branches of Gov\'t'},{n:'5',l:'Core Subfields'},{n:'2500',l:'Years of Political Thought'}],
+  images:[
+    {url:'https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/United_States_Capitol_-_west_front.jpg/800px-United_States_Capitol_-_west_front.jpg',cap:'US Capitol — Center of American Democracy'},
+    {url:'https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/UN_General_Assembly.jpg/800px-UN_General_Assembly.jpg',cap:'UN General Assembly — Global Governance'},
+    {url:'https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Immanuel_Kant_%28painted_portrait%29.jpg/400px-Immanuel_Kant_%28painted_portrait%29.jpg',cap:'Political Philosophy — The Enlightenment'},
+    {url:'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Nietzsche187a.jpg/400px-Nietzsche187a.jpg',cap:'Power and the Political — Nietzsche'},
+  ],
+  schools:[
+    {tab:'Political Theory',cards:[
+      {era:'Ancient–present',icon:'💡',name:'Political Theory / Philosophy',region:'Global',desc:'Asks normative questions: what is justice? What makes government legitimate? What are our rights? The oldest tradition — from Plato\'s Republic to Rawls.',tags:['Plato','Aristotle','Hobbes','Locke','Rousseau','Rawls'],concepts:'Justice · Social Contract · Natural Rights · Legitimacy · Democracy · Liberty'},
+      {era:'1513–present',icon:'🦅',name:'Realism & Power Politics',region:'Europe, USA',desc:'States pursue power in an anarchic international system. Security and survival trump morality in international relations.',tags:['Machiavelli','Hobbes','Morgenthau','Kissinger','Mearsheimer'],concepts:'National Interest · Balance of Power · Anarchy · Security Dilemma · Power Maximization'},
+    ]},
+    {tab:'Comparative Politics',cards:[
+      {era:'1950–present',icon:'⚖️',name:'Comparative Politics',region:'Global',desc:'Compares political systems, institutions, and behaviors across countries. Why are some states democratic and others authoritarian? Why do some states succeed and others fail?',tags:['Gabriel Almond','Seymour Lipset','Arend Lijphart','Francis Fukuyama'],concepts:'Democracy · Authoritarianism · Regime Types · Electoral Systems · Comparative Method'},
+    ]},
+    {tab:'International Relations',cards:[
+      {era:'1919–present',icon:'🌐',name:'International Relations',region:'Global',desc:'Studies how states interact — war, trade, diplomacy, international organizations, and global governance. Why do states cooperate or conflict?',tags:['Morgenthau','Keohane','Nye','Wendt','Waltz'],concepts:'Realism · Liberalism · Constructivism · Interdependence · Multilateralism · War Theory'},
+    ]},
+  ],
+  branches:[
+    {icon:'💡',name:'Political Theory',tag:'Justice, power, and legitimacy',desc:'Asks the foundational normative questions: what makes government legitimate? What are our rights? What is justice? Both historical and contemporary approaches.',questions:['What justifies political authority?','What are our natural rights?','When is civil disobedience justified?','What is justice?'],concepts:['Social Contract Theory','Liberalism · Conservatism · Socialism','Justice as Fairness (Rawls)','Republicanism · Communitarianism','Power · Legitimacy · Authority'],thinkers:['Plato','Aristotle','Hobbes','Locke','Rousseau','Mill','Marx','Rawls','Nozick'],detail:'Rawls\' "veil of ignorance" — choose principles of justice without knowing your place in society — became the dominant liberal framework. Nozick\'s libertarian response: only minimal state protecting rights is legitimate. Contemporary theory adds global justice, multiculturalism, and environmental justice.'},
+    {icon:'🌐',name:'International Relations',tag:'States, war, and global order',desc:'Studies how sovereign states interact in an anarchic international system. Major paradigms: realism (power), liberalism (cooperation), constructivism (ideas).',questions:['Why do wars happen?','Can states cooperate?','What is the role of international organizations?','Is liberal international order declining?'],concepts:['Realism vs Liberalism vs Constructivism','Balance of Power','Collective Security · UN','Democratic Peace Theory','Hegemonic Stability Theory'],thinkers:['Thucydides','Machiavelli','Morgenthau','Keohane','Wendt','Waltz'],detail:'The Peloponnesian War created IR theory\'s central dilemma: can rising powers be accommodated without war (Thucydides Trap)? Morgenthau\'s realism dominated Cold War thinking. Keohane and Nye\'s neoliberal institutionalism showed states do cooperate through institutions. Constructivists: interests are socially constructed.'},
+    {icon:'⚖️',name:'Comparative Politics',tag:'Why democracies succeed and fail',desc:'Compares political institutions, behavior, and processes across countries to identify patterns and causes. Why are some countries democratic and others not?',questions:['What conditions produce democracy?','Why do democracies backslide?','How do electoral systems affect outcomes?','Why do some states fail?'],concepts:['Democracy vs Authoritarianism','Presidentialism vs Parliamentarism','Electoral Systems','State Capacity','Institutions · Path Dependency'],thinkers:['Aristotle','Alexis de Tocqueville','Seymour Lipset','Arend Lijphart','Francis Fukuyama'],detail:'Lipset\'s "modernization theory" (1959): economic development produces democracy. Subsequent research found this is more complex — oil wealth, colonial legacies, and institutional design all matter. Fukuyama\'s Political Order and Political Decay argues state capacity, rule of law, and accountability are the three pillars of political order.'},
+    {icon:'📊',name:'Public Policy',tag:'How government decisions are made',desc:'Analyzes how governments make decisions, implement programs, and evaluate outcomes. The applied wing of political science.',questions:['How are policies made?','What makes a policy effective?','How do interest groups influence government?','What is regulatory capture?'],concepts:['Policy Cycle','Interest Groups · Lobbying','Bureaucracy · Implementation','Cost-Benefit Analysis','Regulatory Capture'],thinkers:['Harold Lasswell','Charles Lindblom','Elinor Ostrom','James Q. Wilson'],detail:'Elinor Ostrom won the Nobel Prize (2009) for showing that communities can manage common resources without either privatization or government control — challenging the "tragedy of the commons." Her polycentric governance framework influences environmental policy worldwide.'},
+  ],
+  timeline:[
+    {yr:'508 BC',nm:'Athenian Democracy',tx:'Cleisthenes\' reforms establish the world\'s first democracy. Citizens govern directly.',q:'"The free man is he who does not fear to go to the end of his thought."'},
+    {yr:'~350 BC',nm:'Aristotle\'s Politics',tx:'Politics as the master science; man as political animal; six regime types.',q:'"Man is by nature a political animal."'},
+    {yr:'1513',nm:'Machiavelli\'s Prince',tx:'Politics studied empirically for the first time — power without morality.',q:'"It is better to be feared than loved, if you cannot be both."'},
+    {yr:'1651',nm:'Hobbes\' Leviathan',tx:'Social contract; state of nature as war of all against all; sovereign power.',q:'"Life is solitary, poor, nasty, brutish, and short."'},
+    {yr:'1690',nm:'Locke\'s Two Treatises',tx:'Natural rights; government by consent; right of revolution. Foundation of liberalism.',q:'"Government has no other end but the preservation of property."'},
+    {yr:'1789',nm:'Declaration of Rights',tx:'French Declaration of Rights of Man; American Constitution — liberal democracy institutionalized.',q:'"Liberty, Equality, Fraternity."'},
+    {yr:'1848',nm:'Communist Manifesto',tx:'Marx and Engels; class struggle; the specter haunting Europe.',q:'"Workers of the world, unite!"'},
+    {yr:'1971',nm:'Rawls\' Theory of Justice',tx:'The veil of ignorance; justice as fairness. Revived liberal political philosophy.',q:'"Each person possesses an inviolability founded on justice."'},
+    {yr:'1989',nm:'End of Cold War',tx:'Liberal democracy appears triumphant. Fukuyama: "end of history."',q:'"What we may be witnessing is the end point of mankind\'s ideological evolution."'},
+  ],
+  thinkers:[
+    {n:'Plato',l:'428–348 BC',o:'Athens',s:'Political Philosophy',d:'The Republic; philosopher kings; justice as harmony; ideal state.',q:'"The heaviest penalty for declining to rule is to be ruled by someone inferior."'},
+    {n:'Aristotle',l:'384–322 BC',o:'Stagira',s:'Political Science',d:'"Man is a political animal"; six regime types; constitution; middle class as stabilizer.',q:'"Man is by nature a political animal."'},
+    {n:'Niccolò Machiavelli',l:'1469–1527',o:'Florence',s:'Realism',d:'The Prince; politics studied empirically; ends justify means; virtù and fortuna.',q:'"It is better to be feared than loved, if you cannot be both."'},
+    {n:'Thomas Hobbes',l:'1588–1679',o:'England',s:'Social Contract',d:'Leviathan; social contract; state of nature; absolute sovereign.',q:'"Life is solitary, poor, nasty, brutish, and short."'},
+    {n:'John Locke',l:'1632–1704',o:'England',s:'Liberalism',d:'Natural rights (life, liberty, property); government by consent; right of revolution.',q:'"Government has no other end but the preservation of property."'},
+    {n:'Jean-Jacques Rousseau',l:'1712–1778',o:'Geneva',s:'Republicanism',d:'Social contract; general will; inequality emerges from property; noble savage.',q:'"Man is born free, and everywhere he is in chains."'},
+    {n:'John Stuart Mill',l:'1806–1873',o:'England',s:'Liberalism',d:'On Liberty; utilitarianism; harm principle; women\'s rights.',q:'"The only freedom which deserves the name is that of pursuing our own good in our own way."'},
+    {n:'Karl Marx',l:'1818–1883',o:'Germany',s:'Marxism',d:'Class struggle; historical materialism; Capital; revolution; communism.',q:'"Workers of the world, unite!"'},
+    {n:'John Rawls',l:'1921–2002',o:'USA',s:'Liberal Theory',d:'A Theory of Justice; veil of ignorance; difference principle; justice as fairness.',q:'"Each person possesses an inviolability founded on justice."'},
+    {n:'Hannah Arendt',l:'1906–1975',o:'Germany/USA',s:'Political Theory',d:'The Origins of Totalitarianism; banality of evil; public realm; power.',q:'"The most radical revolutionary will become a conservative the day after the revolution."'},
+  ],
+  books:{
+    'Start Here':[
+      {l:'b',t:'The Republic',a:'Plato · ~375 BC',w:'Foundation of political philosophy. Justice, ideal state, philosopher kings.'},
+      {l:'b',t:'Why Nations Fail',a:'Acemoglu & Robinson · 2012',w:'Why do some countries prosper and others fail? Institutions are the answer.'},
+      {l:'b',t:'The Road to Serfdom',a:'Hayek · 1944',w:'The case against central planning and for economic freedom.'},
+    ],
+    'Theory':[
+      {l:'e',t:'The Prince',a:'Machiavelli · 1513',w:'Empirical politics without moralism. The most read political text.'},
+      {l:'e',t:'Leviathan',a:'Hobbes · 1651',w:'Social contract theory. The founding work of political science.'},
+      {l:'i',t:'A Theory of Justice',a:'Rawls · 1971',w:'Veil of ignorance. Most important political philosophy of the 20th century.'},
+      {l:'i',t:'On Liberty',a:'Mill · 1859',w:'The harm principle. The classic defense of individual freedom.'},
+    ],
+    'International Relations':[
+      {l:'i',t:'Politics Among Nations',a:'Morgenthau · 1948',w:'Foundation of Realist IR theory. Power and the national interest.'},
+      {l:'i',t:'The Origins of Totalitarianism',a:'Hannah Arendt · 1951',w:'How Nazi and Stalinist totalitarianism emerged. Essential.'},
+    ],
+    'Advanced':[
+      {l:'a',t:'The Order of Politics',a:'Francis Fukuyama · 2011',w:'State building, rule of law, accountability. Grand comparative politics.'},
+      {l:'a',t:'Power: A Radical View',a:'Steven Lukes · 1974',w:'Three dimensions of power. Most influential power theory.'},
+    ],
+  },
+  path:[
+    {n:'01',ph:'Phase I',ti:'Foundations',de:'The texts that invented political science.',bks:['The Republic','The Prince','Leviathan']},
+    {n:'02',ph:'Phase II',ti:'Liberal Tradition',de:'The ideas that built modern democracy.',bks:['On Liberty — Mill','Social Contract — Rousseau','Theory of Justice — Rawls']},
+    {n:'03',ph:'Phase III',ti:'Modern Politics',de:'How modern political science explains the world.',bks:['Why Nations Fail','Origins of Totalitarianism','Politics Among Nations']},
+  ],
+},
+{
+  id:'economics', name:'Economics', emoji:'💰',
+  eye:'The Science of Scarcity and Choice',
+  title:'ECONO\nMICS',
+  sub:'The study of how individuals, firms, and societies allocate scarce resources — the most powerful and most contested social science.',
+  quote:'"Economics is the science of thinking in terms of models joined to the art of choosing models which are relevant to the contemporary world."',
+  cite:'— John Maynard Keynes',
+  stats:[{n:'$100T+',l:'World GDP'},{n:'8B',l:'Economic Actors'},{n:'200+',l:'Years of Theory'},{n:'2',l:'Core Schools'},{n:'∞',l:'Unsolved Problems'}],
+  images:[
+    {url:'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/GoldenGateBridge-001.jpg/800px-GoldenGateBridge-001.jpg',cap:'Infrastructure — Economic Development'},
+    {url:'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/NYSE_large.jpg/800px-NYSE_large.jpg',cap:'New York Stock Exchange — Capital Markets'},
+    {url:'https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Immanuel_Kant_%28painted_portrait%29.jpg/400px-Immanuel_Kant_%28painted_portrait%29.jpg',cap:'Adam Smith — Father of Economics'},
+    {url:'https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/The_Earth_seen_from_Apollo_17.jpg/400px-The_Earth_seen_from_Apollo_17.jpg',cap:'Global Economy — One World Market'},
+  ],
+  schools:[
+    {tab:'Classical & Neoclassical',cards:[
+      {era:'1776–present',icon:'⚙️',name:'Classical Economics',region:'Britain primarily',desc:'Smith, Ricardo, and Mill: markets self-regulate; division of labor creates wealth; comparative advantage explains trade; value comes from labor.',tags:['Adam Smith','David Ricardo','John Stuart Mill','Thomas Malthus'],concepts:'Invisible Hand · Division of Labor · Comparative Advantage · Labor Theory of Value · Free Markets'},
+      {era:'1870–present',icon:'📊',name:'Neoclassical Economics',region:'Global',desc:'Marginal utility, supply and demand, rational actors. The dominant academic framework — mathematical models of optimizing agents in markets.',tags:['Jevons','Menger','Walras','Marshall','Friedman'],concepts:'Marginal Utility · Supply & Demand · Rational Choice · Equilibrium · Price Theory'},
+    ]},
+    {tab:'Keynesian & Post-Keynesian',cards:[
+      {era:'1936–present',icon:'🏦',name:'Keynesian Economics',region:'Britain, USA',desc:'Markets fail; governments must manage aggregate demand. The Great Depression proved laissez-faire insufficient. Government spending can stimulate growth.',tags:['John Maynard Keynes','Hicks','Samuelson','Krugman'],concepts:'Aggregate Demand · Fiscal Policy · Multiplier Effect · Liquidity Trap · Unemployment'},
+    ]},
+    {tab:'Heterodox',cards:[
+      {era:'1867–present',icon:'⚒️',name:'Marxist Economics',region:'Global',desc:'Capital as a social relation; surplus value extraction; exploitation; capitalism\'s inherent contradictions lead to crises and eventual transformation.',tags:['Karl Marx','Engels','Lenin','Rosa Luxemburg'],concepts:'Surplus Value · Capital Accumulation · Exploitation · Class Struggle · Capitalist Crisis'},
+      {era:'1970–present',icon:'🧪',name:'Behavioral Economics',region:'USA, Israel',desc:'Real humans are not rational optimizers. Cognitive biases, heuristics, and social influences systematically drive economic decisions in predictable ways.',tags:['Kahneman','Tversky','Thaler','Shiller'],concepts:'Bounded Rationality · Cognitive Biases · Prospect Theory · Nudges · Irrational Behavior'},
+    ]},
+  ],
+  branches:[
+    {icon:'📈',name:'Microeconomics',tag:'Individual decisions and markets',desc:'Studies how individual households and firms make decisions and how they interact in markets. The building block of all economic analysis.',questions:['How do markets set prices?','When do markets fail?','How do firms maximize profit?','What is the optimal allocation of resources?'],concepts:['Supply and Demand','Elasticity','Market Structures (monopoly, oligopoly)','Consumer Theory','Game Theory'],thinkers:['Alfred Marshall','Paul Samuelson','Gary Becker','Jean Tirole'],detail:'Game theory (Nash, Schelling) transformed microeconomics — strategic interaction between agents produces outcomes no single agent intended. Behavioral economics (Kahneman, Thaler) showed the "rational economic man" is a fiction. Mechanism design (Hurwicz, Maskin, Myerson) asks: what rules produce desired outcomes?'},
+    {icon:'🌍',name:'Macroeconomics',tag:'The economy as a whole',desc:'Studies the economy as a whole — GDP, inflation, unemployment, business cycles, monetary policy, and fiscal policy. How do economies grow, stagnate, or crash?',questions:['What causes recessions?','How does monetary policy work?','What drives long-term growth?','How does inflation emerge?'],concepts:['GDP · National Accounts','Inflation · Deflation','Monetary Policy (Central Banks)','Fiscal Policy (Government Spending)','Business Cycles'],thinkers:['Keynes','Friedman','Solow','Lucas','Bernanke'],detail:'Keynes\' General Theory (1936) showed that economies can get stuck in low-output equilibria — markets don\'t always self-correct. Friedman\'s monetarism emphasized money supply control. The 2008 financial crisis revived Keynesian fiscal stimulus debate and revealed gaps in mainstream macroeconomic models.'},
+    {icon:'🌐',name:'International Economics',tag:'Trade, exchange, and globalization',desc:'Studies trade between countries, exchange rates, capital flows, and the international monetary system. Why do countries trade? Who gains and who loses from globalization?',questions:['Why do countries trade?','Who benefits from free trade?','What determines exchange rates?','Has globalization increased inequality?'],concepts:['Comparative Advantage','Trade Policy (Tariffs, Quotas)','Exchange Rates','Balance of Payments','WTO · IMF · World Bank'],thinkers:['Ricardo','Heckscher','Ohlin','Paul Krugman','Dani Rodrik'],detail:'Krugman\'s new trade theory (1979) showed that trade can be driven by economies of scale and product differentiation, not just comparative advantage. Rodrik\'s "globalization paradox": deep global integration, democracy, and national sovereignty cannot all be achieved simultaneously — choose two.'},
+    {icon:'📊',name:'Development Economics',tag:'Why nations are rich and poor',desc:'Studies economic development in low-income countries — why some economies grow rapidly and others stagnate, and what policies promote human flourishing.',questions:['Why are some countries rich and others poor?','Does foreign aid work?','What is the poverty trap?','How does education affect development?'],concepts:['Poverty Traps','Human Development Index','Structural Adjustment','Microfinance','Randomized Controlled Trials'],thinkers:['W.W. Rostow','Amartya Sen','Jeffrey Sachs','Daron Acemoglu','Esther Duflo'],detail:'Amartya Sen\'s "capabilities approach" redefined development as expanding what people can do and be, not just income. Duflo and Banerjee\'s randomized controlled trials revolutionized development research by testing interventions rigorously. Their book Poor Economics showed poverty is more complex than any single theory.'},
+  ],
+  timeline:[
+    {yr:'1776',nm:'Adam Smith — Wealth of Nations',tx:'The Invisible Hand; division of labor; markets self-organize. Economics born as a discipline.',q:'"It is not from the benevolence of the butcher that we expect our dinner, but from his self-interest."'},
+    {yr:'1817',nm:'Ricardo — Comparative Advantage',tx:'Countries should specialize in what they do relatively best. Foundation of trade theory.',q:'"Nations should produce what they are comparatively better at producing."'},
+    {yr:'1867',nm:'Marx — Capital Vol. I',tx:'Surplus value; exploitation; capitalism\'s internal contradictions; the commodity fetish.',q:'"Capital is dead labour, that, vampire-like, only lives by sucking living labour."'},
+    {yr:'1890',nm:'Marshall — Principles of Economics',tx:'Supply and demand curves; partial equilibrium; the dominant economics textbook for decades.',q:'"Economics is a study of mankind in the ordinary business of life."'},
+    {yr:'1936',nm:'Keynes — General Theory',tx:'Aggregate demand; government spending; unemployment equilibrium. Revolution in macroeconomics.',q:'"In the long run we are all dead."'},
+    {yr:'1944',nm:'Bretton Woods',tx:'IMF and World Bank created. Dollar-gold standard. Post-war international monetary order.',q:'"The master economist must possess a rare combination of gifts."'},
+    {yr:'1963',nm:'Friedman — Monetary History',tx:'The Great Depression caused by Fed\'s money supply contraction. Monetarism established.',q:'"Inflation is always and everywhere a monetary phenomenon."'},
+    {yr:'1979',nm:'Kahneman & Tversky — Prospect Theory',tx:'Humans systematically violate rational choice. Behavioral economics founded.',q:'"The rational model is not correct."'},
+    {yr:'2008',nm:'Global Financial Crisis',tx:'Largest crisis since 1929. Housing bubble; bank failures; Keynesian stimulus returns.',q:'"No one saw this coming." — a claim that was false'},
+  ],
+  thinkers:[
+    {n:'Adam Smith',l:'1723–1790',o:'Scotland',s:'Classical Economics',d:'Wealth of Nations; invisible hand; division of labor; father of economics.',q:'"It is not from the benevolence of the butcher that we expect our dinner."'},
+    {n:'David Ricardo',l:'1772–1823',o:'England',s:'Classical Economics',d:'Comparative advantage; iron law of wages; theory of rent.',q:'"Nations should produce what they are comparatively better at."'},
+    {n:'Karl Marx',l:'1818–1883',o:'Germany',s:'Marxist Economics',d:'Capital; surplus value; exploitation; capitalism\'s crises; historical materialism.',q:'"Capital is dead labour that, vampire-like, only lives by sucking living labour."'},
+    {n:'John Maynard Keynes',l:'1883–1946',o:'England',s:'Keynesian Economics',d:'General Theory; aggregate demand; fiscal policy; unemployment equilibrium.',q:'"In the long run we are all dead."'},
+    {n:'Milton Friedman',l:'1912–2006',o:'USA',s:'Monetarism',d:'Monetary policy; inflation control; Chicago School; free market advocacy.',q:'"Inflation is always and everywhere a monetary phenomenon."'},
+    {n:'Amartya Sen',l:'1933–',o:'India/UK/USA',s:'Development Economics',d:'Capabilities approach; development as freedom; welfare economics; Nobel 1998.',q:'"Development is freedom."'},
+    {n:'Daniel Kahneman',l:'1934–2024',o:'Israel/USA',s:'Behavioral Economics',d:'Prospect theory; cognitive biases; fast and slow thinking; Nobel 2002.',q:'"The confidence people have in their beliefs is not a measure of the quality of evidence."'},
+    {n:'Daron Acemoglu',l:'1967–',o:'Turkey/USA',s:'Political Economy',d:'Why Nations Fail; institutions determine prosperity; inclusive vs extractive institutions.',q:'"The distribution of power in society is the key determinant of economic success."'},
+  ],
+  books:{
+    'Start Here':[
+      {l:'b',t:'Freakonomics',a:'Levitt & Dubner · 2005',w:'Economics applied to everything. Changes how you see the world. Perfect first book.'},
+      {l:'b',t:'The Wealth of Nations (abridged)',a:'Adam Smith · 1776',w:'The founding text. Read at least the introduction and Book I.'},
+      {l:'b',t:'Thinking, Fast and Slow',a:'Kahneman · 2011',w:'The psychology of economic decisions. Indispensable.'},
+    ],
+    'Core Theory':[
+      {l:'e',t:'The General Theory',a:'Keynes · 1936',w:'Transformed macroeconomics. Difficult but foundational.'},
+      {l:'i',t:'Capital in the 21st Century',a:'Piketty · 2013',w:'Historical inequality data. Most discussed economics book of the decade.'},
+      {l:'i',t:'Development as Freedom',a:'Amartya Sen · 1999',w:'Capabilities approach. Redefines what economics is for.'},
+    ],
+    'Applied':[
+      {l:'i',t:'Poor Economics',a:'Banerjee & Duflo · 2011',w:'Evidence-based development economics. Nobel Prize work.'},
+      {l:'i',t:'The Big Short',a:'Michael Lewis · 2010',w:'2008 crisis explained through the people who saw it coming.'},
+    ],
+    'Advanced':[
+      {l:'a',t:'Capital (Vol. I)',a:'Karl Marx · 1867',w:'The most important critical analysis of capitalism ever written.'},
+      {l:'a',t:'Principles of Economics',a:'Alfred Marshall · 1890',w:'Foundation of neoclassical economics. Still relevant.'},
+    ],
+  },
+  path:[
+    {n:'01',ph:'Phase I',ti:'Economics Everywhere',de:'Start with books that show economics as a way of seeing the world.',bks:['Freakonomics','Thinking Fast and Slow','Naked Economics']},
+    {n:'02',ph:'Phase II',ti:'The Great Schools',de:'The competing visions of how economies work.',bks:['Wealth of Nations','General Theory','Capital Vol. I']},
+    {n:'03',ph:'Phase III',ti:'Applied & Development',de:'Economics in the real world — growth, poverty, inequality.',bks:['Development as Freedom','Poor Economics','Capital in the 21st Century']},
+    {n:'04',ph:'Phase IV',ti:'Advanced Theory',de:'Mathematical and theoretical foundations.',bks:['Principles of Economics — Marshall','Microeconomic Theory','Advanced Macroeconomics']},
+  ],
+},
+{
+  id:'sociology', name:'Sociology', emoji:'👥',
+  eye:'The Science of Society',
+  title:'SOCIO\nLOGY',
+  sub:'The scientific study of society, social institutions, and social relationships — how social structures shape individual lives and how individuals collectively shape society.',
+  quote:'"The examined society is the beginning of social change."',
+  cite:'— C. Wright Mills',
+  stats:[{n:'1838',l:'Founded'},{n:'8B',l:'Social Beings'},{n:'5',l:'Core Theories'},{n:'100+',l:'Subfields'},{n:'∞',l:'Social Facts'}],
+  images:[
+    {url:'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Crowd_at_shibuya_cropped.jpg/800px-Crowd_at_shibuya_cropped.jpg',cap:'Shibuya Crossing — Social Density'},
+    {url:'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Social_Network_Analysis_Visualization.png/400px-Social_Network_Analysis_Visualization.png',cap:'Social Network Analysis'},
+    {url:'https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Andromeda_Galaxy_%28with_h-alpha%29.jpg/400px-Andromeda_Galaxy_%28with_h-alpha%29.jpg',cap:'Society — Vast and Interconnected'},
+  ],
+  schools:[
+    {tab:'Classical',cards:[
+      {era:'1838–1920',icon:'🏭',name:'Classical Sociology',region:'France, Germany',desc:'Three founding fathers, three different visions: Durkheim\'s social facts; Marx\'s class struggle; Weber\'s rationalization of the modern world.',tags:['Auguste Comte','Émile Durkheim','Max Weber','Karl Marx','Georg Simmel'],concepts:'Social Facts · Anomie · Rationalization · Iron Cage · Class Struggle · Ideal Types'},
+    ]},
+    {tab:'Modern Theories',cards:[
+      {era:'1950–present',icon:'🔬',name:'Structural Functionalism',region:'USA',desc:'Society as a system of interconnected parts, each serving a function to maintain social equilibrium. Consensus-oriented, conservative.',tags:['Talcott Parsons','Robert Merton','Neil Smelser'],concepts:'Social System · Functions & Dysfunctions · AGIL Scheme · Social Integration'},
+      {era:'1960–present',icon:'⚡',name:'Conflict Theory',region:'Global',desc:'Society structured by conflict between groups competing for resources. Power and inequality are the central realities of social life.',tags:['Marx','C. Wright Mills','Ralf Dahrendorf','Randall Collins'],concepts:'Power · Conflict · Inequality · Class · Domination · Social Struggle'},
+      {era:'1960–present',icon:'🎭',name:'Symbolic Interactionism',region:'USA',desc:'Focuses on how people create shared meaning through interaction — language, symbols, gestures, and the micro-processes of everyday social life.',tags:['George Herbert Mead','Herbert Blumer','Erving Goffman'],concepts:'Meaning · Symbols · Self · Dramaturgical Analysis · Looking-Glass Self · Labeling Theory'},
+    ]},
+    {tab:'Contemporary',cards:[
+      {era:'1970–present',icon:'🌐',name:'Contemporary Sociology',region:'Global',desc:'Includes feminist sociology, postmodern sociology, network theory, intersectionality, and the sociology of the digital age.',tags:['Pierre Bourdieu','Anthony Giddens','Judith Butler','Patricia Hill Collins'],concepts:'Habitus & Capital (Bourdieu) · Structuration · Intersectionality · Risk Society · Network Society'},
+    ]},
+  ],
+  branches:[
+    {icon:'🏛️',name:'Social Theory',tag:'How to understand society',desc:'The conceptual frameworks — functionalism, conflict theory, symbolic interactionism, structuralism, and poststructuralism — through which sociologists interpret social life.',questions:['What holds society together?','Why is there social conflict?','How is social reality constructed?','What is the relationship between individual and society?'],concepts:['Functionalism vs Conflict Theory','Symbolic Interactionism','Structuration Theory (Giddens)','Habitus & Capital (Bourdieu)','Social Construction of Reality'],thinkers:['Durkheim','Weber','Marx','Parsons','Goffman','Bourdieu','Giddens'],detail:'The "micro-macro problem" — how do individual actions add up to large-scale social structures, and how do those structures shape individual actions? Giddens\' structuration theory: structure and agency constitute each other. Bourdieu\'s habitus: internalized dispositions that reproduce social structures through everyday practice.'},
+    {icon:'📊',name:'Social Stratification',tag:'Inequality and class',desc:'Studies how societies are organized into layers based on wealth, power, prestige, race, gender, and other factors — and how these inequalities are reproduced.',questions:['How does class shape life chances?','Is social mobility possible?','How do race and gender intersect with class?','Why does inequality persist?'],concepts:['Social Class','Status · Power','Social Mobility','Intersectionality','Caste Systems'],thinkers:['Marx','Weber','W.E.B. Du Bois','Patricia Hill Collins','Charles Tilly'],detail:'Weber identified three dimensions of stratification: class (economic), status (prestige), and party (power). Du Bois\' concept of "double consciousness" showed how Black Americans must see themselves through white eyes. Collins\' intersectionality: race, gender, and class create interlocking systems of oppression.'},
+    {icon:'🏙️',name:'Urban Sociology',tag:'The sociology of cities',desc:'Studies urban life, community, social organization in cities, gentrification, spatial inequality, and the sociology of public space.',questions:['How does city life shape personality?','What is the urban community?','What drives gentrification?','How do cities produce inequality?'],concepts:['Community · Urbanism','Gentrification','Segregation · Urban Poverty','Urban Ecology','Right to the City'],thinkers:['Georg Simmel','Robert Park','Jane Jacobs','David Harvey','Loïc Wacquant'],detail:'Simmel\'s "The Metropolis and Mental Life" (1903) argued urban density creates a blasé attitude — city dwellers protect themselves from overstimulation through emotional distance. Jane Jacobs\' Death and Life of Great American Cities showed that "eyes on the street" — mixed-use neighborhoods — produce safety and vitality.'},
+    {icon:'🎭',name:'Sociology of Culture',tag:'Meaning, symbols, and power',desc:'Studies how culture — beliefs, values, symbols, practices — is produced, distributed, and consumed, and how it relates to power and social structure.',questions:['How is culture produced?','What is the culture industry?','How does culture reproduce inequality?','What is cultural capital?'],concepts:['Cultural Capital (Bourdieu)','Culture Industry (Adorno)','Hegemony (Gramsci)','Symbolic Violence','Popular Culture vs High Culture'],thinkers:['Bourdieu','Gramsci','Adorno','Horkheimer','Stuart Hall'],detail:'Bourdieu\'s cultural capital: cultural knowledge, skills, and dispositions are unevenly distributed and help reproduce class inequality. Gramsci\'s hegemony: ruling classes maintain power through cultural consensus, not just force. Stuart Hall\'s "encoding/decoding": audiences interpret texts in ways that may resist dominant meanings.'},
+  ],
+  timeline:[
+    {yr:'1838',nm:'Auguste Comte',tx:'Coins "sociology"; positivism; hierarchy of sciences. Father of sociology.',q:'"Social progress is the development of order."'},
+    {yr:'1893',nm:'Émile Durkheim',tx:'Division of Labor; social facts; anomie; solidarity. Scientific sociology established.',q:'"Society is not the mere sum of individuals."'},
+    {yr:'1904',nm:'Max Weber',tx:'The Protestant Ethic; rationalization; ideal types; verstehen (interpretive sociology).',q:'"The Protestant ethic and the spirit of capitalism."'},
+    {yr:'1903',nm:'Georg Simmel',tx:'"The Metropolis and Mental Life"; dyads and triads; formal sociology; money.',q:'"The metropolis creates the blasé attitude."'},
+    {yr:'1903',nm:'W.E.B. Du Bois',tx:'The Souls of Black Folk; double consciousness; color line; Black sociology.',q:'"The problem of the 20th century is the problem of the color line."'},
+    {yr:'1959',nm:'C. Wright Mills',tx:'The Sociological Imagination; power elite; connecting personal troubles to public issues.',q:'"Neither the life of an individual nor the history of a society can be understood without understanding both."'},
+    {yr:'1959',nm:'Erving Goffman',tx:'The Presentation of Self in Everyday Life; dramaturgical analysis; face work.',q:'"Life is a stage and we are all performers."'},
+    {yr:'1984',nm:'Pierre Bourdieu',tx:'Distinction; habitus; cultural capital; field theory; symbolic violence.',q:'"Sociology is a martial art."'},
+  ],
+  thinkers:[
+    {n:'Émile Durkheim',l:'1858–1917',o:'France',s:'Structural Sociology',d:'Social facts; anomie; division of labor; suicide as social phenomenon; solidarity.',q:'"Society is not the mere sum of individuals."'},
+    {n:'Max Weber',l:'1864–1920',o:'Germany',s:'Interpretive Sociology',d:'Protestant ethic; rationalization; ideal types; bureaucracy; verstehen.',q:'"The fate of our times is characterized by rationalization and intellectualization."'},
+    {n:'W.E.B. Du Bois',l:'1868–1963',o:'USA',s:'Race Sociology',d:'Double consciousness; the color line; sociology of race; NAACP founder.',q:'"The problem of the 20th century is the problem of the color line."'},
+    {n:'Georg Simmel',l:'1858–1918',o:'Germany',s:'Formal Sociology',d:'Money and modernity; the stranger; metropolis and mental life; dyads and triads.',q:'"The metropolis creates the blasé attitude."'},
+    {n:'C. Wright Mills',l:'1916–1962',o:'USA',s:'Conflict Sociology',d:'The sociological imagination; power elite; white collar; personal troubles and public issues.',q:'"Know that many personal troubles cannot be solved merely as troubles."'},
+    {n:'Erving Goffman',l:'1922–1982',o:'Canada/USA',s:'Symbolic Interactionism',d:'Dramaturgical analysis; presentation of self; stigma; total institutions; face work.',q:'"Life is a stage and we are all performers."'},
+    {n:'Pierre Bourdieu',l:'1930–2002',o:'France',s:'Field Theory',d:'Habitus; cultural capital; field; Distinction; symbolic violence; the sociology of sociology.',q:'"Sociology is a martial art."'},
+    {n:'Patricia Hill Collins',l:'1948–',o:'USA',s:'Intersectionality',d:'Black feminist thought; intersectionality; matrix of domination; standpoint theory.',q:'"Intersectionality remains an open, ongoing, intellectual project."'},
+  ],
+  books:{
+    'Start Here':[
+      {l:'b',t:'The Sociological Imagination',a:'C. Wright Mills · 1959',w:'The most important book for understanding what sociology is and why it matters.'},
+      {l:'b',t:'Outliers',a:'Malcolm Gladwell · 2008',w:'Social forces behind individual success. Accessible sociological thinking.'},
+      {l:'b',t:'Bowling Alone',a:'Robert Putnam · 2000',w:'The collapse of community and social capital in America.'},
+    ],
+    'Classical':[
+      {l:'e',t:'The Protestant Ethic and the Spirit of Capitalism',a:'Weber · 1905',w:'How Calvinist theology shaped modern capitalism. Profound.'},
+      {l:'e',t:'Suicide',a:'Durkheim · 1897',w:'Most personal act explained sociologically. Foundational method.'},
+      {l:'i',t:'The Presentation of Self in Everyday Life',a:'Goffman · 1959',w:'We are all performing. Dramaturgical sociology. Eye-opening.'},
+    ],
+    'Contemporary':[
+      {l:'i',t:'Distinction',a:'Pierre Bourdieu · 1979',w:'How cultural taste reproduces class inequality. The most cited sociology book.'},
+      {l:'i',t:'Black Feminist Thought',a:'Patricia Hill Collins · 1990',w:'Intersectionality and Black women\'s standpoint. Essential.'},
+      {l:'i',t:'The Second Sex',a:'Simone de Beauvoir · 1949',w:'Existential-feminist sociology. Foundational for gender studies.'},
+    ],
+    'Advanced':[
+      {l:'a',t:'The Logic of Practice',a:'Bourdieu · 1980',w:'Habitus, field, and capital. The theoretical core of Bourdieu.'},
+      {l:'a',t:'The Constitution of Society',a:'Anthony Giddens · 1984',w:'Structuration theory. Agency and structure reconceived.'},
+    ],
+  },
+  path:[
+    {n:'01',ph:'Phase I',ti:'The Social Lens',de:'Learn to see social forces behind individual experience.',bks:['The Sociological Imagination','Outliers','Bowling Alone']},
+    {n:'02',ph:'Phase II',ti:'The Founders',de:'The three classical sociologists who defined the field.',bks:['Protestant Ethic — Weber','Suicide — Durkheim','Presentation of Self — Goffman']},
+    {n:'03',ph:'Phase III',ti:'Power & Inequality',de:'Class, race, gender, and the reproduction of inequality.',bks:['Distinction — Bourdieu','Black Feminist Thought','The Power Elite']},
+    {n:'04',ph:'Phase IV',ti:'Theory',de:'The conceptual architecture of the discipline.',bks:['Logic of Practice','Constitution of Society','Social Theory — Turner']},
+  ],
+},
+{
+  id:'literature', name:'Literature', emoji:'📖',
+  eye:'The Art of Language and Meaning',
+  title:'LITERA\nTURE',
+  sub:'The study and creation of written art — poetry, fiction, drama, and essays — as expressions of human experience, imagination, and the search for meaning.',
+  quote:'"Literature is the question minus the answer."',
+  cite:'— Roland Barthes',
+  stats:[{n:'5000+',l:'Years of Written Literature'},{n:'7000',l:'World Languages'},{n:'130M+',l:'Books Published'},{n:'10+',l:'Major Traditions'},{n:'∞',l:'Stories Untold'}],
+  images:[
+    {url:'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Camponotus_flavomarginatus_ant.jpg/400px-Camponotus_flavomarginatus_ant.jpg',cap:'Ancient Manuscripts — The Written Word'},
+    {url:'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/La_Scuola_di_Atene.jpg/800px-La_Scuola_di_Atene.jpg',cap:'The Humanities — Literature & Philosophy'},
+    {url:'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Albert_Einstein_Head.jpg/400px-Albert_Einstein_Head.jpg',cap:'Writers — Minds That Change the World'},
+  ],
+  schools:[
+    {tab:'Ancient & Classical',cards:[
+      {era:'800 BC–500 AD',icon:'📜',name:'Classical Literature',region:'Greece, Rome, India, China',desc:'Epic poetry, tragedy, comedy, lyric poetry, philosophy as literature. Homer, Sophocles, Virgil, Kalidasa, Confucian texts. The founding works of all literary traditions.',tags:['Homer','Sophocles','Virgil','Ovid','Kalidasa'],concepts:'Epic · Tragedy · Comedy · Lyric Poetry · Mimesis · Catharsis · Dharma'},
+    ]},
+    {tab:'World Literature',cards:[
+      {era:'Medieval–Renaissance',icon:'🕌',name:'Medieval & World Literature',region:'Global',desc:'Dante\'s Divine Comedy, Chaucer\'s Canterbury Tales, One Thousand and One Nights, Chinese poetry, Japanese Tale of Genji. Literature as cultural mirror.',tags:['Dante','Chaucer','Rumi','Murasaki Shikibu'],concepts:'Allegory · Pilgrimage · Courtly Love · Mystical Poetry · The Novel\'s Origins'},
+      {era:'1600–1800',icon:'🎭',name:'Early Modern & Enlightenment',region:'Europe, Asia',desc:'Shakespeare, Cervantes, Milton, Voltaire, Goethe. The birth of the novel; rise of vernacular literature; literature and reason in dialogue.',tags:['Shakespeare','Cervantes','Milton','Voltaire','Goethe'],concepts:'Drama · Novel · Satire · Reason · Romanticism · The Self in Literature'},
+    ]},
+    {tab:'Modern & Contemporary',cards:[
+      {era:'1850–1950',icon:'🌑',name:'Modernist Literature',region:'Europe, USA, Latin America',desc:'Realist, naturalist, then modernist experimentation — stream of consciousness, fragmentation, the alienated self. Tolstoy, Dostoevsky, Joyce, Woolf, Kafka, Proust.',tags:['Tolstoy','Dostoevsky','Joyce','Woolf','Kafka','Proust','T.S. Eliot'],concepts:'Realism · Naturalism · Stream of Consciousness · Fragmentation · Alienation · Intertextuality'},
+      {era:'1950–present',icon:'🌐',name:'Postmodern & World Literature',region:'Global',desc:'Postmodern experimentation, magical realism, postcolonial literature, and the globalization of the literary world. García Márquez, Achebe, Rushdie, Coetzee.',tags:['García Márquez','Achebe','Rushdie','Coetzee','Morrison','Borges','Calvino'],concepts:'Magical Realism · Metafiction · Postcolonial Literature · World Literature · Intertextuality'},
+    ]},
+  ],
+  branches:[
+    {icon:'📖',name:'Literary Theory',tag:'How to read and interpret',desc:'The philosophical study of literature — what is literature? How should we interpret it? What is the role of the author, text, and reader? Major theories radically disagree.',questions:['What is literature?','Does the author\'s intention matter?','Is meaning in the text or the reader?','How does power shape what literature gets written?'],concepts:['New Criticism · Close Reading','Reader-Response Theory','Structuralism · Post-Structuralism','Psychoanalytic Criticism','Postcolonial Theory · Feminist Criticism'],thinkers:['I.A. Richards','Roland Barthes','Jacques Derrida','Mikhail Bakhtin','Edward Said','Hélène Cixous'],detail:'Barthes\' "Death of the Author" (1967): meaning is not controlled by the author\'s intention but produced by the reader. Derrida\'s deconstruction: every text contains tensions and contradictions that undermine its own claims. Said\'s Orientalism: Western literature constructed the "Orient" as other to define the West.'},
+    {icon:'🌍',name:'World Literature',tag:'Literature beyond the Western canon',desc:'The global range of literary traditions — African, Asian, Latin American, Indigenous, Middle Eastern. Goethe\'s Weltliteratur: a world republic of letters transcending national boundaries.',questions:['What is the Western canon and who excluded?','What is magical realism?','How does postcolonial literature work?','What is world literature?'],concepts:['The Literary Canon','Magical Realism (García Márquez)','Postcolonial Literature','Oral Tradition','Translation Theory'],thinkers:['Goethe','Chinua Achebe','Gabriel García Márquez','Salman Rushdie','Toni Morrison','Wole Soyinka'],detail:'Chinua Achebe\'s Things Fall Apart (1958) — the first major African novel in English — deliberately countered Conrad\'s dehumanizing portrayal of Africa. García Márquez\'s magical realism blended the fantastic and ordinary, rooted in Latin American oral tradition. Morrison\'s Beloved brought the unspeakable trauma of slavery into literary consciousness.'},
+    {icon:'🎭',name:'Genre Studies',tag:'Fiction, poetry, drama',desc:'The study of the major literary forms — the novel, poetry, drama, and short story — their conventions, history, and the ways writers innovate within and against them.',questions:['What makes a poem a poem?','How did the novel emerge?','What is tragedy?','What is the difference between comedy and tragedy?'],concepts:['The Novel\'s Form & History','Poetic Devices & Forms','Aristotle\'s Poetics (Tragedy)','The Short Story','Epic & Lyric Poetry'],thinkers:['Aristotle','Northrop Frye','Mikhail Bakhtin','Franco Moretti','James Wood'],detail:'Aristotle\'s Poetics defined tragedy as the imitation of serious action that produces catharsis (emotional purgation). Bakhtin\'s dialogism: the novel is fundamentally polyphonic — multiple voices, none fully controlled by the author. Moretti\'s distant reading uses computational methods to study thousands of novels at once.'},
+    {icon:'🔤',name:'Rhetoric & Composition',tag:'The art of persuasion through language',desc:'The ancient study of effective communication — how language persuades, pleases, and moves audiences. From Aristotle\'s Rhetoric to contemporary writing studies.',questions:['What makes writing effective?','How does metaphor work?','What are the modes of persuasion?','How do we argue well in writing?'],concepts:['Ethos · Pathos · Logos','Logos · Rhetoric · Style','Narrative vs Argument','Metaphor & Figurative Language','Academic Writing'],thinkers:['Aristotle','Cicero','Quintilian','Kenneth Burke','Wayne Booth'],detail:'Aristotle\'s three modes of persuasion: ethos (speaker\'s credibility), pathos (emotional appeal), logos (logical argument). Kenneth Burke\'s dramatism: all language is symbolic action; rhetoric is how humans overcome division. Wayne Booth\'s "implied author": every text constructs an image of its author\'s values.'},
+  ],
+  timeline:[
+    {yr:'~800 BC',nm:'Homer — Iliad & Odyssey',tx:'The founding texts of Western literature. War, heroism, homecoming, the gods.',q:'"Sing to me of the man, Muse."'},
+    {yr:'~441 BC',nm:'Sophocles — Antigone',tx:'Tragedy at its peak. Individual conscience vs state power. Fate and free will.',q:'"The greatest griefs are those we cause ourselves."'},
+    {yr:'~27 BC',nm:'Virgil — The Aeneid',tx:'Rome\'s founding epic. Duty over passion; empire as destiny.',q:'"I sing of arms and the man."'},
+    {yr:'1010 AD',nm:'Murasaki Shikibu — Tale of Genji',tx:'First novel in world literature. Court life, love, loss in Heian Japan.',q:'"The tale of a court that was and is no more."'},
+    {yr:'~1320',nm:'Dante — The Divine Comedy',tx:'The summit of medieval literature. Hell, Purgatory, Paradise. Theology as poetry.',q:'"In the middle of our life\'s journey, I found myself in a dark wood."'},
+    {yr:'~1600',nm:'Shakespeare',tx:'Hamlet, King Lear, Macbeth, The Tempest. The deepest psychology in drama.',q:'"All the world\'s a stage."'},
+    {yr:'1605',nm:'Cervantes — Don Quixote',tx:'First modern novel. Reality vs fiction; madness vs sanity; the heroic ideal.',q:'"Too much sanity may be madness."'},
+    {yr:'1819',nm:'Romanticism',tx:'Keats, Shelley, Byron, Wordsworth, Goethe. Feeling, nature, imagination against reason.',q:'"Beauty is truth, truth beauty." — Keats'},
+    {yr:'1862',nm:'Dostoevsky & Tolstoy',tx:'The great Russian novel. Crime and Punishment; War and Peace; Anna Karenina. Psychological depth.',q:'"If God does not exist, everything is permitted." — Dostoevsky'},
+    {yr:'1922',nm:'Modernism\'s Peak',tx:'Joyce\'s Ulysses; T.S. Eliot\'s The Waste Land; Woolf\'s Mrs Dalloway. Literature fragments to reflect modern consciousness.',q:'"I was not born to be forced. I will breathe after my own fashion." — Thoreau'},
+    {yr:'1967',nm:'Barthes — Death of the Author',tx:'The author\'s intention does not determine meaning. The reader produces meaning.',q:'"The birth of the reader must be at the cost of the death of the Author."'},
+  ],
+  thinkers:[
+    {n:'Homer',l:'~800 BC',o:'Greece',s:'Epic Poetry',d:'Iliad and Odyssey. Founding texts of Western literature. War, heroism, the gods, homecoming.',q:'"Sing to me of the man, Muse."'},
+    {n:'Aristotle',l:'384–322 BC',o:'Stagira',s:'Literary Theory',d:'Poetics; tragedy; catharsis; mimesis. Founded literary criticism.',q:'"Poetry is finer and more philosophical than history."'},
+    {n:'Dante Alighieri',l:'1265–1321',o:'Florence',s:'Medieval Literature',d:'Divine Comedy — Hell, Purgatory, Paradise. Italian vernacular elevated to art.',q:'"In the middle of the journey of our life, I came to myself in a dark wood."'},
+    {n:'William Shakespeare',l:'1564–1616',o:'England',s:'Drama / Poetry',d:'Hamlet, King Lear, Macbeth, Othello, The Tempest, 154 Sonnets. The deepest psychology in drama.',q:'"All the world\'s a stage, and all the men and women merely players."'},
+    {n:'Miguel de Cervantes',l:'1547–1616',o:'Spain',s:'Novel',d:'Don Quixote — the first modern novel. Reality vs fiction, idealism vs pragmatism.',q:'"Too much sanity may be madness."'},
+    {n:'Leo Tolstoy',l:'1828–1910',o:'Russia',s:'Realist Novel',d:'War and Peace; Anna Karenina; What is Art? The greatest realist novelist.',q:'"All great literature is one of two stories; a man goes on a journey or a stranger comes to town."'},
+    {n:'Fyodor Dostoevsky',l:'1821–1881',o:'Russia',s:'Psychological Novel',d:'Crime and Punishment; The Brothers Karamazov; Notes from Underground. Psychology and metaphysics.',q:'"Pain and suffering are always inevitable for a large intelligence and a deep heart."'},
+    {n:'Virginia Woolf',l:'1882–1941',o:'England',s:'Modernist Fiction',d:'Mrs Dalloway; To the Lighthouse; A Room of One\'s Own. Stream of consciousness; feminist modernism.',q:'"A woman must have money and a room of her own if she is to write fiction."'},
+    {n:'Franz Kafka',l:'1883–1924',o:'Prague',s:'Modernist Fiction',d:'The Metamorphosis; The Trial; The Castle. Alienation, bureaucracy, the absurd.',q:'"A book must be the axe for the frozen sea within us."'},
+    {n:'Gabriel García Márquez',l:'1927–2014',o:'Colombia',s:'Magical Realism',d:'One Hundred Years of Solitude; Love in the Time of Cholera. Magical realism; Nobel Prize 1982.',q:'"A person does not die when he should, but when he can."'},
+    {n:'Toni Morrison',l:'1931–2019',o:'USA',s:'African American Literature',d:'Beloved; Song of Solomon; The Bluest Eye. Nobel Prize 1993. Literature of Black American experience.',q:'"If you have some power, then your job is to empower somebody else."'},
+    {n:'Chinua Achebe',l:'1930–2013',o:'Nigeria',s:'Postcolonial Literature',d:'Things Fall Apart; Arrow of God. Father of African literature in English.',q:'"Until the lion learns to write, every story will glorify the hunter."'},
+  ],
+  books:{
+    'Start Here':[
+      {l:'b',t:'How to Read Literature Like a Professor',a:'Thomas C. Foster · 2003',w:'The best introduction to literary analysis. Transforms how you read anything.'},
+      {l:'b',t:'One Hundred Years of Solitude',a:'García Márquez · 1967',w:'The greatest novel of the 20th century. Magical realism at its peak. Start here for world literature.'},
+      {l:'b',t:'The Stranger',a:'Albert Camus · 1942',w:'Best first literary novel. 100 pages. Existential alienation made concrete and beautiful.'},
+    ],
+    'Ancient & Classic':[
+      {l:'e',t:'The Odyssey',a:'Homer · ~800 BC',w:'The great homecoming story. Foundation of Western literature. Read Fagles\' translation.'},
+      {l:'e',t:'Hamlet',a:'Shakespeare · 1600',w:'The richest psychological drama ever written. "To be or not to be" is just the beginning.'},
+      {l:'e',t:'The Divine Comedy',a:'Dante · ~1320',w:'One of the greatest poems ever written. Start with Inferno.'},
+    ],
+    'Modern Novels':[
+      {l:'i',t:'Crime and Punishment',a:'Dostoevsky · 1866',w:'Murder, guilt, and redemption. The psychological novel at its greatest.'},
+      {l:'i',t:'Mrs Dalloway',a:'Virginia Woolf · 1925',w:'One day in London. Stream of consciousness. Time, memory, and the self.'},
+      {l:'i',t:'The Trial',a:'Kafka · 1925',w:'Accused of an unknown crime. Bureaucracy, alienation, and helplessness.'},
+      {l:'i',t:'Things Fall Apart',a:'Chinua Achebe · 1958',w:'The first great African novel. Colonialism from the colonized perspective.'},
+    ],
+    'Theory':[
+      {l:'a',t:'Mimesis',a:'Erich Auerbach · 1946',w:'The representation of reality in Western literature. A monument of literary scholarship.'},
+      {l:'a',t:'Orientalism',a:'Edward Said · 1978',w:'How Western literature constructed the "Orient." Foundational postcolonial criticism.'},
+    ],
+  },
+  path:[
+    {n:'01',ph:'Phase I',ti:'Reading Deeply',de:'Learn how to read literature before reading widely.',bks:['How to Read Literature Like a Professor','The Stranger','One Hundred Years of Solitude']},
+    {n:'02',ph:'Phase II',ti:'The Classics',de:'The foundational works of the Western and World traditions.',bks:['The Odyssey','Hamlet','The Divine Comedy','Don Quixote']},
+    {n:'03',ph:'Phase III',ti:'The Modern Novel',de:'The great tradition of psychological and modernist fiction.',bks:['Crime and Punishment','Mrs Dalloway','The Trial','Things Fall Apart']},
+    {n:'04',ph:'Phase IV',ti:'Literary Theory',de:'The conceptual tools for deep literary analysis.',bks:['Mimesis — Auerbach','Orientalism — Said','Death of the Author — Barthes']},
+  ],
+},
+];
+
+// ═══════════════════════════════════════════════
+// RENDER ENGINE
+// ═══════════════════════════════════════════════
+
+function makeBookCard(b) {
+  const lvlClass = {b:'bk-b',i:'bk-i',a:'bk-a',e:'bk-e'}[b.l]||'bk-i';
+  const lvlLabel = {b:'Begin Here',i:'Intermediate',a:'Advanced',e:'Essential'}[b.l]||'Read';
+  return `<div class="bk-card"><span class="bk-lvl ${lvlClass}">${lvlLabel}</span><div class="bk-t">${b.t}</div><div class="bk-au">${b.a}</div><div class="bk-w">${b.w}</div></div>`;
+}
+
+function buildPanel(subj) {
+  const statsHTML = subj.stats.map(s=>`<div class="stat"><div class="stat-n">${s.n}</div><div class="stat-l">${s.l}</div></div>`).join('');
+  const imagesHTML = subj.images.map(img=>`<div class="gal-item"><img src="${img.url}" alt="${img.cap}" loading="lazy" onerror="this.closest('.gal-item').style.display='none'"><div class="gal-cap">${img.cap}</div></div>`).join('');
+
+  // Schools
+  let schoolsHTML = '';
+  if(subj.schools) {
+    const tabs = subj.schools.map((s,i)=>`<button class="tab-btn ${i===0?'active':''}" onclick="switchTab(event,'school-${subj.id}-${i}')">${s.tab}</button>`).join('');
+    const panels = subj.schools.map((s,i)=>{
+      const cards = s.cards.map(c=>`<div class="sc-card"><div class="sc-era">${c.era}</div><div class="sc-icon">${c.icon}</div><div class="sc-name">${c.name}</div><div class="sc-region">⟡ ${c.region}</div><div class="sc-desc">${c.desc}</div><div class="sc-tags">${c.tags.map(t=>`<span class="sc-tag">${t}</span>`).join('')}</div><div class="sc-concepts">${c.concepts}</div></div>`).join('');
+      return `<div id="school-${subj.id}-${i}" class="tab-panel ${i===0?'active':''}">${cards}</div>`;
+    }).join('');
+    schoolsHTML = `<section id="sec-schools" style="position:relative;z-index:10;"><div class="s-wrap"><div class="s-head reveal"><div class="s-eye">∴ Major Traditions</div><h2 class="s-title">Schools of ${subj.name}</h2><div class="s-rule"></div></div><div class="tab-nav reveal">${tabs}</div>${panels}</div></section>`;
+  }
+
+  // Branches
+  const branchesHTML = subj.branches.map(b=>`
+    <div class="branch-card">
+      <div class="bc-hdr" onclick="toggleBranch(this)">
+        <div><div class="bc-icon">${b.icon}</div><div class="bc-name">${b.name}</div><div class="bc-tag2">${b.tag}</div></div>
+        <div class="bc-plus">+</div>
+      </div>
+      <div class="bc-body"><div class="bc-inner">
+        <div class="bc-desc">${b.desc}</div>
+        <div class="bc-sh">Core Questions</div>
+        ${b.questions.map(q=>`<div class="bc-li">${q}</div>`).join('')}
+        <div class="bc-sh">Key Concepts</div>
+        ${b.concepts.map(c=>`<div class="bc-li">${c}</div>`).join('')}
+        <div class="bc-sh">Key Thinkers</div>
+        <div>${b.thinkers.map(t=>`<span class="bc-t">${t}</span>`).join('')}</div>
+        <div class="bc-detail">${b.detail}</div>
+      </div></div>
+    </div>`).join('');
+
+  // Timeline
+  const tlHTML = subj.timeline.map((t,i)=>`
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-c">
+        <div class="tl-yr">${t.yr}</div>
+        <div class="tl-nm">${t.nm}</div>
+        <div class="tl-tx">${t.tx}</div>
+        <div class="tl-q">${t.q}</div>
+      </div>
+    </div>`).join('');
+
+  // Thinkers
+  const thinkersHTML = subj.thinkers.map((p,i)=>`
+    <div class="ph-card reveal" onclick="openModal('${p.n.replace(/'/g,"\\'")}','${p.l} · ${p.o} · ${p.s}','<p>${p.d.replace(/'/g,"\\'")}.</p><h3>Key Quote</h3><p><em style=color:var(--gold-l)>${p.q.replace(/'/g,"\\'")}</em></p>')">
+      <div class="ph-n">${p.n}</div>
+      <div class="ph-l">${p.l}</div>
+      <div class="ph-o">⟡ ${p.o}</div>
+      <span class="ph-s">${p.s}</span>
+      <div class="ph-d">${p.d}</div>
+      <div class="ph-q">${p.q}</div>
+    </div>`).join('');
+
+  // Books
+  const bookTabs = Object.keys(subj.books);
+  const bookTabNav = bookTabs.map((k,i)=>`<button class="tab-btn ${i===0?'active':''}" onclick="switchTab(event,'book-${subj.id}-${i}')">${k}</button>`).join('');
+  const bookPanels = bookTabs.map((k,i)=>`<div id="book-${subj.id}-${i}" class="tab-panel ${i===0?'active':''}">${subj.books[k].map(makeBookCard).join('')}</div>`).join('');
+
+  // Path
+  const pathHTML = subj.path.map(s=>`
+    <div class="p-step">
+      <div class="p-n">${s.n}</div>
+      <div>
+        <div class="p-ph">${s.ph}</div>
+        <div class="p-ti">${s.ti}</div>
+        <div class="p-de">${s.de}</div>
+        <div class="p-bks">${s.bks.map(b=>`<span class="p-tag">${b}</span>`).join('')}</div>
+      </div>
+    </div>`).join('');
+
+  return `
+<div class="subject-panel ${subj.id==='philosophy'?'active':''}" id="panel-${subj.id}">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="h-eye">∴ ${subj.eye}</div>
+    <h1 class="h-title"><div class="h-t1">${subj.title.split('\n')[0]}</div><div class="h-t2">${subj.title.split('\n')[1]||''}</div></h1>
+    <p class="h-sub">${subj.sub}</p>
+    <div class="h-div"></div>
+    <p class="h-q">${subj.quote}<cite>${subj.cite}</cite></p>
+    <div class="scroll-ind">Scroll to Explore</div>
+  </div>
+  <!-- GALLERY -->
+  <section style="position:relative;z-index:10;"><div class="s-wrap" style="padding-top:0;padding-bottom:0;"><div class="gallery">${imagesHTML}</div></div></section>
+  <!-- STATS -->
+  <section style="position:relative;z-index:10;"><div class="s-wrap" style="padding-top:30px;padding-bottom:10px;"><div class="stats reveal">${statsHTML}</div></div></section>
+  <!-- SCHOOLS -->
+  ${schoolsHTML}
+  <!-- BRANCHES -->
+  <section id="sec-branches" style="position:relative;z-index:10;"><div class="s-wrap"><div class="s-head reveal"><div class="s-eye">∴ Core Domains</div><h2 class="s-title">Branches of ${subj.name}</h2><div class="s-rule"></div><p class="s-desc">Click any branch to reveal its complete world.</p></div><div class="branch-grid reveal">${branchesHTML}</div></div></section>
+  <!-- TIMELINE -->
+  <section id="sec-timeline" style="position:relative;z-index:10;background:linear-gradient(to bottom,transparent,rgba(201,168,76,.02),transparent);"><div class="s-wrap"><div class="s-head reveal"><div class="s-eye">∴ Historical Development</div><h2 class="s-title">Key Milestones</h2><div class="s-rule"></div></div><div class="tl reveal">${tlHTML}</div></div></section>
+  <!-- THINKERS -->
+  <section id="sec-thinkers" style="position:relative;z-index:10;"><div class="s-wrap"><div class="s-head reveal"><div class="s-eye">∴ Essential Thinkers</div><h2 class="s-title">Key Figures</h2><div class="s-rule"></div></div><div class="ph-grid reveal">${thinkersHTML}</div></div></section>
+  <!-- BOOKS -->
+  <section id="sec-books" style="position:relative;z-index:10;"><div class="s-wrap"><div class="s-head reveal"><div class="s-eye">∴ Essential Library</div><h2 class="s-title">Books — Beginning to End</h2><div class="s-rule"></div></div><div class="tab-nav reveal">${bookTabNav}</div><div class="bk-grid">${bookPanels}</div></div></section>
+  <!-- PATH -->
+  <section style="position:relative;z-index:10;"><div class="s-wrap"><div class="s-head reveal"><div class="s-eye">∴ Your Journey</div><h2 class="s-title">Reading Path</h2><div class="s-rule"></div></div><div class="path-wrap reveal">${pathHTML}</div></div></section>
+</div>`;
+}
+
+// BUILD ALL PANELS + SWITCHER
+const panelsContainer = document.getElementById('all-panels');
+const switcherBar = document.getElementById('switcher-bar');
+SUBJECTS.forEach(subj => {
+  panelsContainer.innerHTML += buildPanel(subj);
+  const btn = document.createElement('button');
+  btn.className = 'sw-btn' + (subj.id==='philosophy'?' active':'');
+  btn.textContent = subj.name;
+  btn.onclick = () => switchSubject(subj.id, btn);
+  switcherBar.appendChild(btn);
+});
+
+// ═══════════════════════════════════════════════
+// INTERACTIONS
+// ═══════════════════════════════════════════════
+function switchSubject(id, btn) {
+  document.querySelectorAll('.subject-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.sw-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('panel-'+id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  setTimeout(()=>{ document.querySelectorAll('.reveal').forEach(el=>obs.observe(el)); }, 100);
+}
+
+function switchTab(e, panelId) {
+  const nav = e.target.closest('.tab-nav');
+  const section = e.target.closest('section')||e.target.closest('.subject-panel');
+  nav.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  e.target.classList.add('active');
+  section.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  const panel = document.getElementById(panelId);
+  if(panel) panel.classList.add('active');
+}
+
+function toggleBranch(hdr) {
+  const card = hdr.closest('.branch-card');
+  const isOpen = card.classList.contains('open');
+  hdr.closest('.branch-grid').querySelectorAll('.branch-card').forEach(c=>c.classList.remove('open'));
+  if(!isOpen) card.classList.add('open');
+}
+
+function openModal(title, sub, body) {
+  document.getElementById('m-title').textContent = title;
+  document.getElementById('m-sub').textContent = sub;
+  document.getElementById('m-body').innerHTML = body;
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal() { document.getElementById('modal').classList.remove('open'); }
+document.getElementById('modal').addEventListener('click',function(e){if(e.target===this)closeModal();});
+
+// CURSOR
+const cur = document.getElementById('cur');
+const cur2 = document.getElementById('cur2');
+let cx=0,cy=0,tx=0,ty=0;
+document.addEventListener('mousemove',e=>{tx=e.clientX;ty=e.clientY;cur2.style.left=tx+'px';cur2.style.top=ty+'px';});
+(function animCur(){cx+=(tx-cx)*.13;cy+=(ty-cy)*.13;cur.style.left=cx+'px';cur.style.top=cy+'px';requestAnimationFrame(animCur);})();
+
+// SCROLL REVEAL
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('visible'),i*45);});
+},{threshold:0.07});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// ═══════════════════════════════════════════════
+// HYPER-REALISTIC 3D UNIVERSE BACKGROUND
+// ═══════════════════════════════════════════════
+const canvas = document.getElementById('bg3d');
+const renderer = new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setSize(window.innerWidth,window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+renderer.setClearColor(0x000000,0);
+
+const scene = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(60,window.innerWidth/window.innerHeight,0.1,5000);
+cam.position.z = 120;
+
+// ── STAR LAYERS (multiple depths for parallax) ──
+function makeStarLayer(count, spread, size, opacity, color) {
+  const geo = new THREE.BufferGeometry();
+  const pos = new Float32Array(count*3);
+  const sizes = new Float32Array(count);
+  for(let i=0;i<count;i++){
+    pos[i*3]=(Math.random()-.5)*spread;
+    pos[i*3+1]=(Math.random()-.5)*spread;
+    pos[i*3+2]=(Math.random()-.5)*(spread*.6)-50;
+    sizes[i]=Math.random()*size+size*.3;
+  }
+  geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  const mat = new THREE.PointsMaterial({color,size:size*.8,transparent:true,opacity,sizeAttenuation:true});
+  return new THREE.Points(geo,mat);
+}
+const stars1 = makeStarLayer(3000,1200,1.0,.7,0xffffff);
+const stars2 = makeStarLayer(1500,900,0.8,.5,0xc9d4ff);  // blue-white
+const stars3 = makeStarLayer(800,700,1.2,.4,0xffd0a0);   // warm orange
+const stars4 = makeStarLayer(400,600,1.5,.3,0xc9a84c);   // golden
+[stars1,stars2,stars3,stars4].forEach(s=>scene.add(s));
+
+// ── NEBULA CLOUDS (large soft geometry) ──
+function makeNebula(color, x, y, z, size, opacity) {
+  const geo = new THREE.SphereGeometry(size,32,32);
+  const mat = new THREE.MeshBasicMaterial({color,transparent:true,opacity,side:THREE.DoubleSide});
+  const m = new THREE.Mesh(geo,mat);
+  m.position.set(x,y,z);
+  m.scale.set(1.5,0.8,1.0);
+  scene.add(m);
+  return m;
+}
+const nebulae = [
+  makeNebula(0x3a1060,-120,60,-200,80,.022),
+  makeNebula(0x0a3060,100,-40,-180,90,.018),
+  makeNebula(0x601030,-60,-80,-160,70,.015),
+  makeNebula(0x204020,80,100,-220,100,.012),
+  makeNebula(0x603010,-40,20,-150,60,.02),
+];
+
+// ── PLATONIC SOLIDS (philosophical geometry) ──
+const solids=[];
+const sColors=[0xc9a84c,0x3d6b4f,0x1e3a6e,0xc44a1a,0x6b3fa0,0x1a6b6b];
+for(let i=0;i<18;i++){
+  const sz = Math.random()*5+1.5;
+  const geo = i%3===0?new THREE.IcosahedronGeometry(sz,0):i%3===1?new THREE.OctahedronGeometry(sz,0):new THREE.TetrahedronGeometry(sz,0);
+  const mat = new THREE.MeshBasicMaterial({color:sColors[i%6],wireframe:true,transparent:true,opacity:Math.random()*.14+.03});
+  const m = new THREE.Mesh(geo,mat);
+  m.position.set((Math.random()-.5)*400,(Math.random()-.5)*280,(Math.random()-.5)*200-40);
+  m.userData={rx:(Math.random()-.5)*.004,ry:(Math.random()-.5)*.004,rz:(Math.random()-.5)*.003,oy:m.position.y,fs:Math.random()*.0007+.0002,fo:Math.random()*Math.PI*2,layer:Math.random()};
+  scene.add(m); solids.push(m);
+}
+
+// ── ORBITAL RINGS ──
+const orbs=[];
+for(let i=0;i<6;i++){
+  const geo=new THREE.TorusGeometry(60+i*28,.2,8,150);
+  const mat=new THREE.MeshBasicMaterial({color:0xc9a84c,transparent:true,opacity:.02+i*.007});
+  const r=new THREE.Mesh(geo,mat);
+  r.rotation.set(Math.random()*Math.PI,Math.random()*Math.PI,0);
+  r.userData={rx:.0002*(i%2?1:-1),ry:.00015*(i%3?-1:1)};
+  scene.add(r); orbs.push(r);
+}
+
+// ── MILKY WAY BAND (flat disc of stars) ──
+const mwCount=6000;
+const mwGeo=new THREE.BufferGeometry();
+const mwPos=new Float32Array(mwCount*3);
+const mwCol=new Float32Array(mwCount*3);
+for(let i=0;i<mwCount;i++){
+  const angle=Math.random()*Math.PI*2;
+  const r=Math.pow(Math.random(),0.6)*600;
+  const h=(Math.random()-.5)*20/(1+r*.005);
+  mwPos[i*3]=Math.cos(angle)*r;
+  mwPos[i*3+1]=h;
+  mwPos[i*3+2]=Math.sin(angle)*r-300;
+  const brightness=Math.random();
+  mwCol[i*3]=0.7+brightness*.3;
+  mwCol[i*3+1]=0.75+brightness*.25;
+  mwCol[i*3+2]=0.9+brightness*.1;
+}
+mwGeo.setAttribute('position',new THREE.BufferAttribute(mwPos,3));
+mwGeo.setAttribute('color',new THREE.BufferAttribute(mwCol,3));
+const mwMat=new THREE.PointsMaterial({size:.6,vertexColors:true,transparent:true,opacity:.4,sizeAttenuation:true});
+const milkyWay=new THREE.Points(mwGeo,mwMat);
+milkyWay.rotation.x=0.4;
+scene.add(milkyWay);
+
+// ── SHOOTING STARS ──
+class ShootingStar {
+  constructor(){this.reset();this.active=false;}
+  reset(){
+    this.x=(Math.random()-.5)*800;this.y=Math.random()*400-100;this.z=(Math.random()-.5)*200;
+    this.vx=-Math.random()*15-5;this.vy=-Math.random()*3-1;
+    this.life=0;this.maxLife=60+Math.random()*40;this.active=true;
+    const geo=new THREE.BufferGeometry();
+    const pts=[this.x,this.y,this.z,this.x+30,this.y+5,this.z];
+    geo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(pts),3));
+    this.mat=new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.8});
+    this.line=new THREE.Line(geo,this.mat);
+    scene.add(this.line);
+  }
+  update(){
+    if(!this.active)return;
+    this.life++;
+    this.x+=this.vx;this.y+=this.vy;
+    const pos=this.line.geometry.attributes.position.array;
+    pos[0]=this.x;pos[1]=this.y;pos[2]=this.z;
+    pos[3]=this.x+30;pos[4]=this.y+5;pos[5]=this.z;
+    this.line.geometry.attributes.position.needsUpdate=true;
+    this.mat.opacity=Math.max(0,0.8*(1-this.life/this.maxLife));
+    if(this.life>=this.maxLife){scene.remove(this.line);this.active=false;}
+  }
+}
+const shooters=[new ShootingStar(),new ShootingStar(),new ShootingStar()];
+shooters.forEach(s=>s.active=false);
+let shootInterval=0;
+
+// ── SCROLL + MOUSE ──
+let scrollY=0, smScrollY=0;
+window.addEventListener('scroll',()=>scrollY=window.scrollY);
+let mx=0,my=0,tmx=0,tmy=0;
+document.addEventListener('mousemove',e=>{tmx=(e.clientX/window.innerWidth-.5)*.5;tmy=(e.clientY/window.innerHeight-.5)*.3;});
+
+const clock=new THREE.Clock();
+(function animate(){
+  requestAnimationFrame(animate);
+  const t=clock.getElapsedTime();
+  smScrollY+=(scrollY-smScrollY)*.055;
+  mx+=(tmx-mx)*.03;my+=(tmy-my)*.03;
+
+  const scrollOff=smScrollY*.00038;
+
+  // Camera — smooth parallax
+  cam.position.x+=(mx*20-cam.position.x)*.022;
+  cam.position.y+=(-my*14-scrollOff*10-cam.position.y)*.022;
+  cam.position.z=120+Math.sin(t*.07)*8;
+  cam.lookAt(0,0,0);
+
+  // Stars — multi-speed parallax based on depth
+  stars1.rotation.y=t*.004;
+  stars1.rotation.x=t*.001;
+  stars1.position.y=-scrollOff*4;
+
+  stars2.rotation.y=-t*.003;
+  stars2.position.y=-scrollOff*7;
+
+  stars3.rotation.y=t*.005;
+  stars3.position.y=-scrollOff*10;
+
+  stars4.rotation.y=-t*.007;
+  stars4.position.y=-scrollOff*14;
+
+  // Milky Way
+  milkyWay.rotation.y=t*.002;
+  milkyWay.position.y=-scrollOff*20;
+
+  // Nebulae
+  nebulae.forEach((n,i)=>{
+    n.rotation.y=t*.001*(i%2?1:-1);
+    n.material.opacity=(.012+.008*Math.sin(t*.4+i))*.9;
+    n.position.y=nebulae[i].position.y-scrollOff*(8+i*3);
+  });
+
+  // Solids
+  solids.forEach(s=>{
+    s.rotation.x+=s.userData.rx;
+    s.rotation.y+=s.userData.ry;
+    s.rotation.z+=s.userData.rz;
+    s.position.y=s.userData.oy+Math.sin(t*s.userData.fs*1000+s.userData.fo)*8-scrollOff*(6+s.userData.layer*12);
+  });
+
+  // Orbitals
+  orbs.forEach(o=>{o.rotation.x+=o.userData.rx;o.rotation.y+=o.userData.ry;});
+
+  // Shooting stars
+  shootInterval++;
+  if(shootInterval>220){
+    const inactive=shooters.find(s=>!s.active);
+    if(inactive)inactive.reset();
+    shootInterval=0;
+  }
+  shooters.forEach(s=>s.update());
+
+  // Subtle opacity pulse on dust
+  stars4.material.opacity=.28+Math.sin(t*.4)*.06;
+
+  renderer.render(scene,cam);
+})();
+
+window.addEventListener('resize',()=>{
+  cam.aspect=window.innerWidth/window.innerHeight;
+  cam.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth,window.innerHeight);
+});
+</script>
+</body>
+</html>
